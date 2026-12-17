@@ -76,7 +76,7 @@ const INDEPENDENT_MODES = new Set(['commit', 'review', 'compress']);
 const STRUCTURED_PROSE_AGENTS = new Set([
   'planner', 'architect', 'frontend-engineer', 'backend-engineer',
   'devops-engineer', 'debugger', 'tdd-guide', 'code-reviewer',
-  'security-reviewer', 'database-reviewer', 'code-explorer', 'bug-bounty'
+  'security-reviewer', 'database-reviewer', 'code-explorer'
 ]);
 
 function opencodeConfigDir() {

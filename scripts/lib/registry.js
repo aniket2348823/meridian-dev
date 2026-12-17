@@ -76,7 +76,6 @@ function parseLaneRows(cfg = CFG, registrySet = null) {
   const laneLines = ag.split(/\r?\n/).filter(l => /^\| /.test(l) && !/Signal|^\|---/.test(l));
   const rows = [];
   for (const line of laneLines) {
-    if (/bug-bounty/.test(line)) continue;
     const cells = line.replace(/^\||\|$/g, '').split('|').map(c => c.trim());
     const signals = (cells[0] || '').split('/').map(x => x.trim()).filter(Boolean);
     const agents = (cells[2] || '').split(',').map(x => x.trim()).filter(x => x && x !== '(none)' && x !== '-' && x !== '\u2014');

@@ -4,16 +4,15 @@
 
 This configuration turns OpenCode v2 into a lean, model-agnostic engineering organization built around:
 
-1. **12 High-Signal Engineering Lanes (+ 1 Isolated Offensive Row)** ([AGENTS.md](../AGENTS.md))
+1. **12 High-Signal Engineering Lanes** ([AGENTS.md](../AGENTS.md))
    - Priority-ordered top-to-bottom: Security → Incident/Bug/Build → Architecture/Spec → Database → Backend/Auth/Stripe/Resilience → Frontend/UI/Next.js → Performance/CWV → Infra/Docker/CI/Release → Tests/Playwright/Property → Code Review/Bug Hunt/Simplify → Repo Map/Docs → Specialist On-Demand.
    - Intentional cross-cutting domain skills serving two adjacent lanes (allowlisted in `scripts/evals/final-audit.js`): `contract-first`, `documentation-and-adrs`, `next-bundle-optimizer`, `fp-check`.
-   - Isolated offensive row (`bug-bounty`) is strictly user-selected and never auto-dispatched.
 2. **11 Consolidated Engineering Subagents** (`agents/`)
-   - `planner`, `architect`, `frontend-engineer`, `backend-engineer`, `devops-engineer`, `debugger`, `tdd-guide`, `code-reviewer`, `security-reviewer`, `database-reviewer`, `code-explorer` (plus isolated `bug-bounty.md`).
+   - `planner`, `architect`, `frontend-engineer`, `backend-engineer`, `devops-engineer`, `debugger`, `tdd-guide`, `code-reviewer`, `security-reviewer`, `database-reviewer`, `code-explorer`.
    - Zero hardcoded `model:` fields — every subagent inherits the active OpenCode session LLM.
    - Every engineering subagent enforces: dispatch skill-loading contract (`Skills to load first:`), least-privilege tool permissions, `steps: 25` budget, numeric output cap, and proof-backed receipts (exact commands + exit codes).
 3. **Two-Tier Skill Loading (Lean Standing Budget)**
-   - **Active Core (`skills/` + `~/.agents/skills/`)**: `70` repo core `SKILL.md` dirs (`78` deduplicated with `~/.agents/skills/`, `~3,217` engineering description tokens/turn; `142` total live registered skills including superpowers plugins + built-ins + isolated local bug-bounty `*.md`, `~6,097` full-registry tokens). Anchored by official vendor skills from Vercel/Next.js, Trail of Bits, Sentry, Better Auth, Stripe, Docker, Microsoft Playwright, Cloudflare, OpenAI, Anthropic, and Supabase, plus deep local playbooks and protected UI craft skills.
+   - **Active Core (`skills/` + `~/.agents/skills/`)**: `76` repo core `SKILL.md` dirs (`84` deduplicated with `~/.agents/skills/`, `~3,423` engineering description tokens/turn; `105` total live registered skills including superpowers plugins + built-ins, `~4,571` full-registry tokens). Anchored by official vendor skills from Matt Pocock, Karpathy, Compound Engineering, Anthony Fu, Vercel/Next.js, Trail of Bits, Sentry, Better Auth, Stripe, Docker, Microsoft Playwright, Cloudflare, OpenAI, Anthropic, Redis, Upstash, and Supabase, plus deep local playbooks and protected UI craft skills.
    - **On-Demand Library (`skills-library/on-demand/`)**: `159` specialist stack skills (Go, Rust, Django, Laravel, Prisma, Terraform, Cloudflare Workers, shadcn, Vite, pnpm, Neon, Clerk, Mobile/Expo, Load/Chaos Testing, Privacy/PII Compliance, ML, Office) indexed in `index.json` at **`0` standing tokens** until grepped and read on demand.
 4. **Runtime Guardrails (`plugins/ecc-hooks/`)**
    - Pre-execution destructive-command confirmation (`git push --force`, `reset --hard`, `clean -fd`, `rm -rf`, `DROP/TRUNCATE`, `terraform destroy`, `kubectl delete namespace`, `docker system prune`).

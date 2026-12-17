@@ -46,7 +46,6 @@ const metric = (k, v, ok) => rows.push({ k, v, ok });
   ]);
   const procHomes = {}, domHomes = {};
   for (const line of laneLines) {
-    if (/bug-bounty/.test(line)) continue;
     const cells = line.replace(/^\||\|$/g, '').split('|').map(c => c.trim());
     const lane = cells[0].split(' / ')[0];
     const isDesign = /^design /.test(cells[0]);
@@ -60,7 +59,6 @@ const metric = (k, v, ok) => rows.push({ k, v, ok });
 
   const sigWords = {};
   for (const line of laneLines) {
-    if (/bug-bounty/.test(line)) continue;
     const cells = line.replace(/^\||\|$/g, '').split('|').map(c => c.trim());
     const lane = cells[0].split(' / ')[0];
     const isDesign = /^design /.test(cells[0]);

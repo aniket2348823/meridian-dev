@@ -1,6 +1,6 @@
 // Self-auditing & auto-improving engine for ~/.config/opencode.
 // Run: node ~/.config/opencode/scripts/checks/auto-improve.js [--apply] [--prune-backups]
-// Honors freezes: never modifies bug-bounty.md, flat *.md skills, opencode.json,
+// Honors freezes: never modifies local primary agents, opencode.json,
 // or modern-web-guidance/unslop descriptions.
 const fs = require('fs');
 const path = require('path');
@@ -142,7 +142,7 @@ function main() {
     if (bodyHasCmd && !hasShellAllow) {
       addFinding('P0', 'agents', `${f}: prompt requires shell commands but shell is denied`);
     }
-    if (f !== 'bug-bounty.md' && fm.model) {
+    if (fm.mode !== 'primary' && fm.model) {
       addFinding('P1', 'agents', `${f}: hardcoded model '${fm.model}' overrides session model (breaks single-tier inheritance)`, true);
     }
   }
@@ -161,7 +161,7 @@ function main() {
   } catch {}
   const expectedHeader = `# CONTEXT — current state (${today})`;
   const liveNote = manifestCount != null ? ` (${manifestCount} total live registry, ~${manifestTokens} full-registry tokens)` : '';
-  const expectedLine = `- Registry: ${skillPaths.length} active SKILL.md dirs (~${estTokens} eng tokens)${liveNote}, ${agentFiles.length} agents, ${cmdFiles.length} commands, ${laneCount} lanes (12 eng + 1 isolated offensive).`;
+  const expectedLine = `- Registry: ${skillPaths.length} active SKILL.md dirs (~${estTokens} eng tokens)${liveNote}, ${agentFiles.length} agents, ${cmdFiles.length} commands, ${laneCount} engineering lanes.`;
   if (!fs.existsSync(ctxPath) || !fs.readFileSync(ctxPath, 'utf8').includes(expectedLine)) {
     addFinding('P2', 'memory', '.opencode-memory/CONTEXT.md stats are stale', true);
     if (apply) {
@@ -174,7 +174,6 @@ function main() {
         `- Last auto-improve sync: ${today}.`,
         '',
         '## Notes',
-        '- bug-bounty.md + bug-bounty-skills/ kept separate and gitignored.',
         '- modern-web-guidance & unslop descriptions kept untouched.',
         ''
       ].join('\n');

@@ -171,7 +171,7 @@ function loadRegistry() {
 
 // Lane table = the real routing surface (AGENTS.md auto-dispatch table).
 // Parse rules copied from routing-bench.js: rows = lines starting "| " minus
-// header/separator, bug-bounty rows skipped; signals = cells[0] split on "/".
+// header/separator; signals = cells[0] split on "/".
 // Skill tokens = comma-split entries of cells[1] + cells[3]: hyphenated entries
 // Router A: uses shared scripts/lib/registry.js so holdout & routing-bench share one parser.
 let laneRows = null;

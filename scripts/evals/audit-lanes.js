@@ -24,13 +24,6 @@ const { CFG, loadDiskSkills, loadDiskAgents, fetchLiveRegistry } = require('../l
   for (const line of laneLines) {
     const cells = line.replace(/^\||\|$/g, '').split('|').map(c => c.trim());
     const lane = cells[0].split(' / ')[0];
-    if (/bug-bounty/.test(line)) {
-      // Isolated offensive row: validate that the referenced `bug-bounty` agent exists when present locally
-      if (fs.existsSync(path.join(CFG, 'agents', 'bug-bounty.md')) && !agentNames.has('bug-bounty')) {
-        badSubagent.push(`${lane}: bug-bounty agent missing from registry`);
-      }
-      continue;
-    }
     for (const part of (cells[1] || '').split(',')) {
       for (const raw of part.split(/\u2192|->/)) {
         const t = raw.trim();

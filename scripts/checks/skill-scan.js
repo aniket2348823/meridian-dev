@@ -130,7 +130,11 @@ function scanFile(abs, rel) {
 function main() {
   const files = [
     ...walk(SKILLS, n => n === 'SKILL.md'),
-    ...walk(path.join(cfg, 'agents'), n => n.endsWith('.md') && n !== 'bug-bounty.md'),
+    ...walk(path.join(cfg, 'agents'), n => {
+      if (!n.endsWith('.md')) return false;
+      const raw = fs.readFileSync(path.join(cfg, 'agents', n), 'utf8');
+      return !/^mode:\s*primary\b/m.test(raw);
+    }),
     ...walk(path.join(cfg, 'commands'), n => n.endsWith('.md')),
     ...walk(path.join(cfg, 'skills-library', 'on-demand'), n => n === 'SKILL.md'),
   ];

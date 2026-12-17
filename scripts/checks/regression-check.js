@@ -62,9 +62,8 @@ async function main() {
         } catch (err) { fmBad.push(p + ' YAML: ' + err.message.split('\n')[0]); }
       }
       else if (dir === path.join(cfg, 'skills') && e.name.endsWith('.md')) {
-        // Flat skill files (web3-blockchain.md, bug-bounty modules, cyber collection):
-        // loadable by the skill tool but invisible to a SKILL.md-only walk — best-effort
-        // parse, silent skip if not a skill file. Not counted in fmCount/fmBad.
+        // Optional flat skill files: best-effort parse, silent skip if not a skill file.
+        // Not counted in fmCount/fmBad.
         try {
           const t = fs.readFileSync(p, 'utf8');
           const m = t.match(/^---\r?\n([\s\S]*?)\r?\n---/);
@@ -111,8 +110,6 @@ async function main() {
   let dupInRow = 0;
   const danglingSingles = [];
   for (const line of laneLines) {
-    // Keep bug-bounty offensive lane separate (uses flat .md skill files read directly by bug-bounty agent)
-    if (/bug-bounty/.test(line)) continue;
     const cells = line.replace(/^\||\|$/g, '').split('|').map(c => c.trim());
     for (const s of (cells[0] || '').split('/').map(x => x.trim().toLowerCase()).filter(Boolean)) {
       sigMap.set(s, (sigMap.get(s) || 0) + 1);
@@ -168,7 +165,6 @@ async function main() {
 
   // Permanent Guard B: lane row order strictly matches declared priority
   const engRowKeys = laneLines
-    .filter(l => !/bug-bounty/.test(l))
     .map(l => l.replace(/^\||\|$/g, '').split('|')[0].trim().toLowerCase());
   const idxOf = re => engRowKeys.findIndex(k => re.test(k));
   const iSec = idxOf(/^security/);
@@ -198,15 +194,15 @@ async function main() {
     try {
       const o = YAML.parse(m[1]);
       if (!o.name || !o.description) aBad.push(f + ' missing name/description');
-      if (o.mode === 'primary' && o.name !== 'bug-bounty') aBad.push(f + ' unexpected primary agent');
+      const isLocalPrimary = o.mode === 'primary';
       const hasShellAllow = Array.isArray(o.permissions) && o.permissions.some(p => p.action === 'shell' && p.effect === 'allow');
       const bodyHasCmd = /```bash|git diff|npm |npx |pytest|go test|cargo test/.test(t.slice(m[0].length));
       if (bodyHasCmd && !hasShellAllow) aBad.push(f + ' has shell commands in prompt but denies shell');
-      if (f !== 'bug-bounty.md' && !/Evidence & Output Budget|Output Format|Output Cap|Output \(receipt\)/i.test(t)) {
+      if (!isLocalPrimary && !/Evidence & Output Budget|Output Format|Output Cap|Output \(receipt\)/i.test(t)) {
         aBad.push(f + ' missing output/evidence contract');
       }
-      // P0 #4 (2026-12-13): every agent must state a numeric output cap, not just a contract section.
-      if (f !== 'bug-bounty.md' && !/output cap:\s*≤\s*\d+/i.test(t)) {
+      // P0 #4 (2026-12-13): every engineering subagent must state a numeric output cap, not just a contract section.
+      if (!isLocalPrimary && !/output cap:\s*≤\s*\d+/i.test(t)) {
         aBad.push(f + ' missing numeric output cap');
       }
       if (/agent-browser|claude-in-chrome/i.test(t)) {
@@ -216,10 +212,10 @@ async function main() {
   }
   ok(`agent files valid & consistent (${aCount})`, aBad.length === 0, aBad.join(' | '));
 
-  // Skill-load contract (AGENTS.md "Dispatch skills contract"): every editable agent must carry
-  // the marker so workers load dispatch skills first. Frozen agents/bug-bounty.md is exempt.
+  // Skill-load contract (AGENTS.md "Dispatch skills contract"): every engineering subagent must carry
+  // the marker so workers load dispatch skills first. Local user primary agents are exempt.
   const editableAgents = fs.readdirSync(path.join(cfg, 'agents'))
-    .filter(x => x.endsWith('.md') && x !== 'bug-bounty.md');
+    .filter(x => x.endsWith('.md') && !/^mode:\s*primary\b/m.test(fs.readFileSync(path.join(cfg, 'agents', x), 'utf8')));
   const skillLoadMissing = editableAgents
     .filter(f => !fs.readFileSync(path.join(cfg, 'agents', f), 'utf8').includes('Skills to load first'));
   ok(`skill-load contract marker present (${editableAgents.length} editable agent files)`,

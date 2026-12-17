@@ -14,7 +14,7 @@ Stop: "stop caveman" or "normal mode"
 Auto-Clarity & Boundaries: Caveman applies to short conversational replies only. Write code, commits, PRs, plans, architecture specs, clarifying questions, security warnings, irreversible actions, and proof-backed review/incident reports in full clear technical prose. Resume caveman after.
 <!-- caveman-end -->
 
-## Auto-dispatch — 12 World-Class Engineering Lanes (+ 1 Isolated Offensive Row)
+## Auto-dispatch — 12 World-Class Engineering Lanes
 
 Classify after at most 1 fast repo-stack probe (`read`/`glob` on `package.json`/`pyproject.toml`/root if stack is unknown). Rows are ordered strictly highest-to-lowest priority — pick one PRIMARY lane (`security > incident/bug/build > architecture/plan > domain implementation (database/backend/frontend/performance/infra) > tests/e2e > review/docs > on-demand`) plus SECONDARY lanes only when distinct deliverables exist.
 
@@ -32,7 +32,6 @@ Classify after at most 1 fast repo-stack probe (`read`/`glob` on `package.json`/
 | review / PR / diff / dead code / simplify / refactor / tech debt / verify | requesting-code-review | code-reviewer | code-review, code-simplifier, find-bugs, fp-check, karpathy-guidelines, ponytail, ponytail-review, verification-before-completion |
 | where is X / map repo / docs / README / library API docs / Context7 / repo init | search-first | code-explorer | find-docs, documentation-and-adrs, repo-agents-md |
 | specialist stack (Go / Rust / Django / Laravel / Prisma / Terraform / Cloudflare / shadcn / Mobile / Expo / ML / LLM / Office docs) / skill audit / self-improve / compound | skills-library, auto-improve | backend-engineer, frontend-engineer | ce-compound, writing-for-agents, skill-creator, shared-context, caveman |
-| offensive engagement / bounty | — | (none) | attack-planner, user must select the `bug-bounty` agent |
 
 Rules:
 - Fast-path override: if the change is <3 files, obvious, and low-risk (including simple `git` status/commit/branch tasks, and excluding auth/payments/schema/infra), handle directly — do not force subagent fan-out. No lane matches: work solo directly without forcing a subagent.
@@ -44,7 +43,6 @@ Rules:
 - Multi-subagent selectors: `architecture` → `planner` (specs/plans), `architect` (system design/ADRs); `database` → `backend-engineer` (implement), `database-reviewer` (audit); `performance` → `frontend-engineer` (UI/CWV/bundle) or `backend-engineer` (API/DB).
 - Review tiers: small/obvious diff → fast `code-reviewer` pass; standard PR/feature → full `code-reviewer` (`code-review` + `find-bugs` + `fp-check`); auth/secrets/payments/CI diff → add `security-reviewer` (`trailofbits-differential-review` + `insecure-defaults` + `fp-check`).
 - Never ask the user which skill or agent to use. Never mention internal skill names or `skills loaded:` receipts in user-facing replies unless the user explicitly asks.
-- `bug-bounty` is user-selected only; never auto-dispatched.
 
 Verification & memory (mandatory):
 - Before claiming any implementation complete/fixed/passing: run the actual command (test/build/lint/scanner), read full output, record exit code. No verbal-only success. Unverified = state as unverified. Require explicit user confirmation before destructive ops (`DROP`, force-push, mass delete, `terraform destroy`, `kubectl delete namespace`, prod deploy).
