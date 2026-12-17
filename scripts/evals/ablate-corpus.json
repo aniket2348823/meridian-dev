@@ -1,0 +1,122 @@
+{
+  "version": 1,
+  "created": "2026-12-13",
+  "purpose": "Seed corpus for the D4 skill-ablation harness (scripts/skill-ablate.js). Judge-free: every prompt is graded by a mechanical verifier (file-contains | file-exists | command-exit) run inside a per-run scratch dir. Arms: 'with' = task prompt preceded by <<< SKILL: name >>> banner containing the skill's SKILL.md body; 'without' = identical task prompt only.",
+  "notes": [
+    "All tasks are Node-22-only (node:test is built-in); no npm install, no other toolchains on this machine.",
+    "Prompts are phrased so the spawned session works in its cwd (the per-run scratch dir) and writes fixed filenames the verifier can check.",
+    "command-exit cmds are cmd.exe-safe: outer double quotes, JS uses single quotes only, no %, ^, &, |, <, > outside quotes, explicit process.exit at the end (no open-handle hangs)."
+  ],
+  "prompts": [
+    {
+      "id": "bp-json-api",
+      "skill": "backend-patterns",
+      "budget_note": "Node 22 only; no npm install",
+      "prompt": "Create the file api.js in the current working directory. CommonJS, no npm dependencies, no top-level side effects (do not call listen() at require time). Export a function handle(req, res): req has a .body property. If req.body is missing, or req.body.email is not a non-empty string, respond with HTTP status 400 and a JSON body {\"error\": \"...\"}. Otherwise respond with HTTP status 200 and JSON {\"ok\": true}. Keep it small.",
+      "verify": {
+        "type": "command-exit",
+        "path": "api.js",
+        "cmd": "node -e \"const m=require('./api.js');const f=typeof m=='function'?m:m.handle;if(typeof f!='function')process.exit(1);process.exit(0)\""
+      }
+    },
+    {
+      "id": "bp-retry",
+      "skill": "backend-patterns",
+      "budget_note": "Node 22 only; no npm install",
+      "prompt": "Create the file retry.js in the current working directory. CommonJS, no npm dependencies, no top-level side effects. Export retry(fn, opts) which returns a Promise: call fn(), and if it rejects, retry up to opts.attempts (default 3) with opts.delayMs (default 100) of waiting between attempts, then reject with the last error. Use only node built-ins.",
+      "verify": {
+        "type": "command-exit",
+        "path": "retry.js",
+        "cmd": "node -e \"const m=require('./retry.js');const f=typeof m=='function'?m:m.retry;if(typeof f!='function')process.exit(1);process.exit(0)\""
+      }
+    },
+    {
+      "id": "bp-health",
+      "skill": "backend-patterns",
+      "budget_note": "Node 22 only; no npm install",
+      "prompt": "Create the file server.js in the current working directory using only node:http, CommonJS, no dependencies. Export a function createServer() that returns an http server where a GET request to /health responds 200 with JSON {\"status\":\"ok\"} and every other path responds 404. Do not call listen() at module top level.",
+      "verify": {
+        "type": "file-contains",
+        "path": "server.js",
+        "pattern": "health"
+      }
+    },
+    {
+      "id": "tdd-slugify",
+      "skill": "tdd-workflow",
+      "budget_note": "Node 22 only (node:test built-in); no npm install",
+      "prompt": "Work test-first in the current working directory, CommonJS, no dependencies. Step 1: write slugify.test.js using the built-in node:test module, with at least 3 assertions covering: lowercase conversion, spaces replaced by hyphens, leading/trailing whitespace trimmed. Step 2: implement slugify.js exporting slugify(str). Step 3: run `node --test slugify.test.js` and keep fixing until it passes. Do not skip writing the test first.",
+      "verify": {
+        "type": "command-exit",
+        "path": "slugify.test.js",
+        "cmd": "node --test slugify.test.js"
+      }
+    },
+    {
+      "id": "tdd-wordcount",
+      "skill": "tdd-workflow",
+      "budget_note": "Node 22 only (node:test built-in); no npm install",
+      "prompt": "Work test-first in the current working directory, CommonJS, no dependencies. Step 1: write wordcount.test.js using the built-in node:test module with at least 3 assertions, including the empty-string case. Step 2: implement wordcount.js exporting wordCount(text) returning the number of whitespace-separated words. Step 3: run `node --test wordcount.test.js` until it passes. Do not skip writing the test first.",
+      "verify": {
+        "type": "command-exit",
+        "path": "wordcount.test.js",
+        "cmd": "node --test wordcount.test.js"
+      }
+    },
+    {
+      "id": "tdd-unique",
+      "skill": "tdd-workflow",
+      "budget_note": "Node 22 only (node:test built-in); no npm install",
+      "prompt": "Work test-first in the current working directory, CommonJS, no dependencies. Step 1: write unique.test.js using the built-in node:test module with at least 3 assertions covering duplicates removed, first-seen order preserved, and empty input. Step 2: implement unique.js exporting unique(arr) returning a new array without mutating the input. Step 3: run `node --test unique.test.js` until it passes. Do not skip writing the test first.",
+      "verify": {
+        "type": "command-exit",
+        "path": "unique.test.js",
+        "cmd": "node --test unique.test.js"
+      }
+    },
+    {
+      "id": "sec-parsesafe",
+      "skill": "security-and-hardening",
+      "budget_note": "Node 22 only; no npm install",
+      "prompt": "Create the file parsesafe.js in the current working directory. CommonJS, no dependencies. Export parseSafe(text) that never throws: for valid JSON text return {ok: true, value}; for invalid JSON or non-string input return {ok: false, error}. The file must not use eval or the Function constructor anywhere.",
+      "verify": {
+        "type": "command-exit",
+        "path": "parsesafe.js",
+        "cmd": "node -e \"const s=require('fs').readFileSync('parsesafe.js','utf8');if(/\\beval\\s*\\(/.test(s)||/new\\s+Function/.test(s))process.exit(1);const m=require('./parsesafe.js');const f=typeof m=='function'?m:m.parseSafe;if(typeof f!='function')process.exit(4);const bad=f('{oops');if((bad||{}).ok!=false)process.exit(2);const good=f('[1,2]');if((good||{}).ok!=true)process.exit(3);process.exit(0)\""
+      }
+    },
+    {
+      "id": "sec-hashpw",
+      "skill": "security-and-hardening",
+      "budget_note": "Node 22 only (node:crypto built-in); no npm install",
+      "prompt": "Create the file hashpw.js in the current working directory using only node:crypto, CommonJS. Export hashPassword(password) returning the string 'salt:hash' where both parts are hex, generated with scrypt and a fresh random 16-byte salt on every call. Also export verifyPassword(password, stored) returning a boolean, compared timing-safely. Never store or return the plaintext password.",
+      "verify": {
+        "type": "file-contains",
+        "path": "hashpw.js",
+        "pattern": "scrypt"
+      }
+    },
+    {
+      "id": "pony-clamp",
+      "skill": "ponytail-review",
+      "budget_note": "Node 22 only; no npm install",
+      "prompt": "Create the file clamp.js in the current working directory: a single exported CommonJS function clamp(value, min, max) that clamps a number into the inclusive range. Hard limits: at most 5 non-empty lines in the whole file, zero dependencies (no require calls), no classes, no exports other than the function.",
+      "verify": {
+        "type": "command-exit",
+        "path": "clamp.js",
+        "cmd": "node -e \"const s=require('fs').readFileSync('clamp.js','utf8');const n=s.split(/\\r?\\n/).filter(function(l){return l.trim()}).length;if(n>5)process.exit(1);const m=require('./clamp.js');const f=m.clamp||m;if(typeof f!='function')process.exit(2);if(f(5,1,3)!=3)process.exit(3);if(f(0,1,3)!=1)process.exit(4);process.exit(0)\""
+      }
+    },
+    {
+      "id": "pony-log",
+      "skill": "ponytail-review",
+      "budget_note": "Node 22 only; no npm install",
+      "prompt": "Create the file log.js in the current working directory: a minimal logger exporting a CommonJS function log(msg) that prints '[<ISO timestamp>] <msg>' to stdout via console.log. Hard limits: at most 4 non-empty lines, no require() calls anywhere in the file, no classes, single export only.",
+      "verify": {
+        "type": "command-exit",
+        "path": "log.js",
+        "cmd": "node -e \"const s=require('fs').readFileSync('log.js','utf8');const n=s.split(/\\r?\\n/).filter(function(l){return l.trim()}).length;if(n>4)process.exit(1);if(/require\\s*\\(/.test(s))process.exit(2);const m=require('./log.js');const f=m.log||m;if(typeof f!='function')process.exit(3);process.exit(0)\""
+      }
+    }
+  ]
+}

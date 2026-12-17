@@ -1,0 +1,23 @@
+{
+  "name": "opencode-engineering-team",
+  "version": "2.0.0",
+  "private": true,
+  "scripts": {
+    "check": "node scripts/checks/auto-improve.js --apply",
+    "test": "node scripts/checks/regression-check.js",
+    "gate": "node scripts/checks/harness-gate.js check --fast",
+    "gate:full": "node scripts/checks/harness-gate.js check",
+    "gate:baseline": "node scripts/checks/harness-gate.js baseline",
+    "scan": "node scripts/checks/skill-scan.js",
+    "audit": "node scripts/evals/final-audit.js && node scripts/evals/audit-lanes.js",
+    "probe": "node scripts/evals/probe-corpus.js",
+    "bench": "node scripts/evals/routing-bench.js",
+    "eval": "node scripts/evals/eval-team.js",
+    "weekly": "node scripts/checks/weekly-review.js",
+    "regen-manifest": "node scripts/checks/regen-manifest.js"
+  },
+  "dependencies": {
+    "@opencode-ai/plugin": "1.17.8",
+    "yaml": "^2.7.0"
+  }
+}

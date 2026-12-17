@@ -1,0 +1,28 @@
+# Dependencies & lockfiles
+node_modules/
+bun.lock
+*.log
+
+# Secrets, auth & local runtime state (NEVER commit)
+.secrets/
+service.json
+strata-key.txt
+.caveman-active*
+opencode.json
+scripts/evals/holdout.enc
+
+# Local backups, transient telemetry, personal memory logs & generated reports
+backup-*/
+.archive-backups/
+.opencode-memory/*
+!.opencode-memory/README.md
+scripts/evals/ablate-results/
+scripts/evals/probe-corpus-prompts.json
+scripts/evals/probe-corpus-report.json
+scripts/evals/routing-bench-results.json
+scripts/checks/skill-scan-report.json
+
+# Keep personal offensive/bug-bounty setup separate from public engineering-team repo
+agents/bug-bounty.md
+skills/*.md
+bug-bounty-skills/

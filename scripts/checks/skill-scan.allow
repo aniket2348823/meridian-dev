@@ -1,0 +1,2 @@
+# skill-scan.allow — justified false-positive allowlist (format: relative/path :: reason)
+# Currently empty: all active core skills pass skill-scan with 0 HIGH findings.

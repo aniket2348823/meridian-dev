@@ -1,0 +1,797 @@
+[
+  {
+    "name": "accessibility",
+    "description": "Design, implement, and audit accessible UI to WCAG 2.2 AA on Web, iOS, and Android: ARIA, labels, focus, keyboard. Use when building or auditing UI accessibility.",
+    "path": "skills-library/on-demand/accessibility/SKILL.md"
+  },
+  {
+    "name": "airflow-dag-patterns",
+    "description": "Airflow DAG design: idempotency, retries, sensors, task groups, backfills. Use when writing or fixing an Airflow pipeline.",
+    "path": "skills-library/on-demand/airflow-dag-patterns/SKILL.md"
+  },
+  {
+    "name": "android-clean-architecture",
+    "description": "Clean Architecture for Android and KMP: module structure, dependency rules, UseCases, repositories. Use when structuring modules, layers, or data flow in an Android or Kotlin Multiplatform app.",
+    "path": "skills-library/on-demand/android-clean-architecture/SKILL.md"
+  },
+  {
+    "name": "angular-developer",
+    "description": "Generates Angular code and provides architectural guidance. Trigger when creating projects, components, or services, or for best practices on reactivity (signals, linkedSignal, resource), forms.",
+    "path": "skills-library/on-demand/angular-developer/SKILL.md"
+  },
+  {
+    "name": "animate-expo",
+    "description": "Build animations in React Native and Expo, making the decisions in the order that determines whether they feel right — should it animate. Use when animating anything in an Expo app, adding gestures.",
+    "path": "skills-library/on-demand/animate-expo/SKILL.md"
+  },
+  {
+    "name": "animation-performance",
+    "description": "Keep web animations inside the frame budget — animate composite-only properties, keep motion off the main thread when the page is busy. Use when an animation is janky, choppy, stutters, or drops.",
+    "path": "skills-library/on-demand/animation-performance/SKILL.md"
+  },
+  {
+    "name": "animation-vocabulary",
+    "description": "Reverse-lookup glossary that turns a vague description of a web animation or motion effect into its exact term ('the bouncy thing when. Use when the user asks 'what's it called when…', or describes.",
+    "path": "skills-library/on-demand/animation-vocabulary/SKILL.md"
+  },
+  {
+    "name": "api-and-interface-design",
+    "description": "Guides stable API and interface design. Use when designing APIs, module boundaries, or any public interface.",
+    "path": "skills-library/on-demand/api-and-interface-design/SKILL.md"
+  },
+  {
+    "name": "apollo-client",
+    "description": "Guide for building React applications with Apollo Client 4.x. Use this skill when: (1) setting up Apollo Client in a React project, (2) writing GraphQL queries or mutations with hooks, (3).",
+    "path": "skills-library/on-demand/apollo-client/SKILL.md"
+  },
+  {
+    "name": "apollo-federation",
+    "description": "Guide for authoring Apollo Federation subgraph schemas. Use this skill when: (1) creating new subgraph schemas for a federated supergraph, (2) defining or modifying entities with @key, (3) sharing.",
+    "path": "skills-library/on-demand/apollo-federation/SKILL.md"
+  },
+  {
+    "name": "apollo-server",
+    "description": "Guide for building GraphQL servers with Apollo Server 5.x. Use this skill when: (1) setting up a new Apollo Server project, (2) writing resolvers or defining GraphQL schemas, (3) implementing.",
+    "path": "skills-library/on-demand/apollo-server/SKILL.md"
+  },
+  {
+    "name": "apple-design",
+    "description": "Apple's approach to interface design and fluid, physical motion, translated for the web. Use when building or reviewing gesture-driven UI, spring animations, drag/swipe/sheet interactions, momentum.",
+    "path": "skills-library/on-demand/apple-design/SKILL.md"
+  },
+  {
+    "name": "ask-sonner",
+    "description": "Sonner React toast library: install, Toaster, toast calls, promise and loading toasts. Use when working with Sonner or debugging toasts that do not appear, stack, or dismiss.",
+    "path": "skills-library/on-demand/ask-sonner/SKILL.md"
+  },
+  {
+    "name": "async-python-patterns",
+    "description": "asyncio patterns: tasks, cancellation, timeouts, gather, queues, sync bridges. Use when writing or debugging concurrent Python.",
+    "path": "skills-library/on-demand/async-python-patterns/SKILL.md"
+  },
+  {
+    "name": "banner-design",
+    "description": "Design banners for social, ads, hero images, and print, using design-taste-frontend and the design lane skills. Use when asked for a banner, ad creative, or hero visual.",
+    "path": "skills-library/on-demand/banner-design/SKILL.md"
+  },
+  {
+    "name": "brand",
+    "description": "Brand voice, visual identity, messaging frameworks, asset management, and consistency. Use when defining a brand system or applying it across assets.",
+    "path": "skills-library/on-demand/brand/SKILL.md"
+  },
+  {
+    "name": "brand-guidelines",
+    "description": "Apply an existing company style guide verbatim: exact brand colors, typography, logo usage and voice constraints to documents or slides. Use when a specific style guide must be followed precisely, not when creating a new",
+    "path": "skills-library/on-demand/brand-guidelines/SKILL.md"
+  },
+  {
+    "name": "break-ui",
+    "description": "Try to break a piece of UI by feeding it worst-case data — long names, unbreakable emails, one-letter names, missing fields, huge counts. Use when the user asks to stress-test, break, or find edge.",
+    "path": "skills-library/on-demand/break-ui/SKILL.md"
+  },
+  {
+    "name": "bun-runtime",
+    "description": "Bun as runtime, package manager, bundler, and test runner. Use when choosing Bun vs Node, migrating a project to Bun, or deploying Bun on Vercel.",
+    "path": "skills-library/on-demand/bun-runtime/SKILL.md"
+  },
+  {
+    "name": "canvas-design",
+    "description": "Design posters, social graphics, and print-ready layouts on an HTML canvas. Use when asked for a static visual asset, poster, or graphic.",
+    "path": "skills-library/on-demand/canvas-design/SKILL.md"
+  },
+  {
+    "name": "cavecrew",
+    "description": "Decision guide for delegating to caveman-style subagents. Use when asked to delegate, save context, or spawn investigator/builder/reviewer. NOT for direct edits.",
+    "path": "skills-library/on-demand/cavecrew/SKILL.md"
+  },
+  {
+    "name": "checkpoint-promotion",
+    "description": "Promote or reject fine-tune checkpoints using gates and regression evals. Use when several checkpoints compete for release.",
+    "path": "skills-library/on-demand/checkpoint-promotion/SKILL.md"
+  },
+  {
+    "name": "choreograph",
+    "description": "Coordinate several elements animating together: what moves, order, overlap, and what stays still. Use when building a staggered list, hero entrance, or multi-element transition.",
+    "path": "skills-library/on-demand/choreograph/SKILL.md"
+  },
+  {
+    "name": "claude-api",
+    "description": "Build against the Claude API: models, messages, tool use, streaming, token limits, pricing. Use when writing code that calls Anthropic models.",
+    "path": "skills-library/on-demand/claude-api/SKILL.md"
+  },
+  {
+    "name": "clerk",
+    "description": "Clerk authentication router. Use when user asks about Clerk CLI operations, adding authentication, setting up Clerk, custom sign-in flows, Swift or native iOS auth, native Android auth, Next.js patterns, React patterns, ",
+    "path": "skills-library/on-demand/clerk/SKILL.md"
+  },
+  {
+    "name": "clickhouse-io",
+    "description": "ClickHouse schemas, query optimization, and analytics data modeling. Use when writing ClickHouse DDL or queries, or when an analytical query is slow or memory-heavy.",
+    "path": "skills-library/on-demand/clickhouse-io/SKILL.md"
+  },
+  {
+    "name": "codeql",
+    "description": "Scans a codebase for security vulnerabilities using CodeQL's interprocedural data flow and taint tracking analysis. Triggers on \"run codeql\", \"codeql scan\", \"build codeql database\", \"SAST scan\", \"taint analysis\", \"datafl",
+    "path": "skills-library/on-demand/codeql/SKILL.md"
+  },
+  {
+    "name": "context-budget",
+    "description": "Audits Claude Code context window consumption across agents, skills, MCP servers, and rules. Use when the context window is filling up too fast and the agents, skills, MCP servers, or rules consuming.",
+    "path": "skills-library/on-demand/context-budget/SKILL.md"
+  },
+  {
+    "name": "cpp-coding-standards",
+    "description": "C++ coding standards based on the C++ Core Guidelines (isocpp.github.io). Use when writing, reviewing, or refactoring C++ code to enforce modern, safe, and idiomatic practices.",
+    "path": "skills-library/on-demand/cpp-coding-standards/SKILL.md"
+  },
+  {
+    "name": "cpp-testing",
+    "description": "Use only when writing/updating/fixing C++ tests, configuring GoogleTest/CTest, diagnosing failing or flaky tests, or adding coverage/sanitizers.",
+    "path": "skills-library/on-demand/cpp-testing/SKILL.md"
+  },
+  {
+    "name": "csharp-testing",
+    "description": "C#/.NET testing with xUnit, FluentAssertions, mocking, and integration tests. Use when writing or reviewing xUnit tests, mocks, or test organization in .NET.",
+    "path": "skills-library/on-demand/csharp-testing/SKILL.md"
+  },
+  {
+    "name": "dart-flutter-patterns",
+    "description": "Production-ready Dart and Flutter patterns covering null safety, immutable state with Freezed, async composition, widget architecture. Use when writing or reviewing Dart and Flutter code — state.",
+    "path": "skills-library/on-demand/dart-flutter-patterns/SKILL.md"
+  },
+  {
+    "name": "dataset-curation",
+    "description": "Curate fine-tuning data: dedupe, filter, format, split, and quality-check. Use when assembling or repairing a training dataset.",
+    "path": "skills-library/on-demand/dataset-curation/SKILL.md"
+  },
+  {
+    "name": "dbt-transformation-patterns",
+    "description": "dbt models, tests, incremental builds, and project layout. Use when building or debugging a dbt transformation layer.",
+    "path": "skills-library/on-demand/dbt-transformation-patterns/SKILL.md"
+  },
+  {
+    "name": "deprecation-and-migration",
+    "description": "Plan and execute deprecation and migration: API deprecation, breaking-change removal, feature sunset, data and schema migrations, moving users from old systems to replacements. Use when removing old systems, APIs, or fea",
+    "path": "skills-library/on-demand/deprecation-and-migration/SKILL.md"
+  },
+  {
+    "name": "design-system",
+    "description": "Generate a design system from an existing codebase or audit one for visual consistency: extract tokens (colors, typography, spacing. Use when starting a design system, auditing visual consistency.",
+    "path": "skills-library/on-demand/design-system/SKILL.md"
+  },
+  {
+    "name": "distributed-tracing",
+    "description": "OpenTelemetry tracing across services: spans, context propagation, sampling. Use when debugging latency across service boundaries.",
+    "path": "skills-library/on-demand/distributed-tracing/SKILL.md"
+  },
+  {
+    "name": "django-celery",
+    "description": "Django + Celery async task patterns — configuration, task design, beat scheduling, retries, canvas workflows, monitoring, and testing. Use when adding background jobs, scheduled tasks, or async.",
+    "path": "skills-library/on-demand/django-celery/SKILL.md"
+  },
+  {
+    "name": "django-patterns",
+    "description": "Django architecture patterns, REST API design with DRF, ORM best practices, caching, signals, middleware, and production-grade Django apps. Use when building or reviewing Django apps, DRF APIs, ORM.",
+    "path": "skills-library/on-demand/django-patterns/SKILL.md"
+  },
+  {
+    "name": "django-security",
+    "description": "Django security best practices, authentication, authorization, CSRF protection, SQL injection prevention, XSS prevention, and secure deployment configurations. Use when reviewing Django.",
+    "path": "skills-library/on-demand/django-security/SKILL.md"
+  },
+  {
+    "name": "django-tdd",
+    "description": "Django testing with pytest-django, factory_boy, mocking, and DRF API tests. Use when writing Django or DRF tests with pytest, fixtures, or coverage targets.",
+    "path": "skills-library/on-demand/django-tdd/SKILL.md"
+  },
+  {
+    "name": "django-verification",
+    "description": "Full Django verification loop: environment check, mypy, ruff, black, migration safety, pytest with coverage. Use before a Django pull request or when validating migrations.",
+    "path": "skills-library/on-demand/django-verification/SKILL.md"
+  },
+  {
+    "name": "docker-destructive-guardrails",
+    "description": "Use this skill before running, or recommending, any Docker command that deletes, wipes, resets, or otherwise irreversibly changes state — even if the user just says to \"clean up\", \"clear the cache\", \"start fresh\", \"wipe ",
+    "path": "skills-library/on-demand/docker-destructive-guardrails/SKILL.md"
+  },
+  {
+    "name": "docx",
+    "description": "Use this skill whenever the user wants to create, read, edit, or manipulate Word documents (.docx files) or Word templates (.dotx files). Triggers include: any mention of 'Word doc', 'word document'.",
+    "path": "skills-library/on-demand/docx/SKILL.md"
+  },
+  {
+    "name": "dotnet-patterns",
+    "description": "Idiomatic C#/.NET: DI, async/await, records, nullable reference types, solution layout. Use when writing or reviewing C# code, .csproj files, or .NET services.",
+    "path": "skills-library/on-demand/dotnet-patterns/SKILL.md"
+  },
+  {
+    "name": "durable-objects",
+    "description": "Build, debug, or review Cloudflare Durable Objects code for persistent state and coordination.",
+    "path": "skills-library/on-demand/durable-objects/SKILL.md"
+  },
+  {
+    "name": "embedding-strategies",
+    "description": "Choose and tune embeddings: model choice, dimensions, normalization, batching. Use when retrieval quality or embedding cost is the problem.",
+    "path": "skills-library/on-demand/embedding-strategies/SKILL.md"
+  },
+  {
+    "name": "eval-harness",
+    "description": "Eval-driven development (EDD) framework for AI coding sessions — define capability and regression evals before coding, grade. Use when defining pass/fail criteria for agent tasks, measuring.",
+    "path": "skills-library/on-demand/eval-harness/SKILL.md"
+  },
+  {
+    "name": "eval-harness-first",
+    "description": "Build the eval harness before training so improvements are provable. Use when starting a fine-tune or comparing checkpoints.",
+    "path": "skills-library/on-demand/eval-harness-first/SKILL.md"
+  },
+  {
+    "name": "expo-data-fetching",
+    "description": "Expo and React Native data fetching: network requests, API calls, REST/GraphQL clients, caching, loading and error states, offline handling. Use when implementing or debugging ANY network request, API call, or data fetch",
+    "path": "skills-library/on-demand/expo-data-fetching/SKILL.md"
+  },
+  {
+    "name": "expo-native-ui",
+    "description": "Native-feeling Expo screens: Apple HIG styling, semantic colors, native controls, SF Symbols, media, gradients, storage, responsive layout. Use when building or restyling an Expo screen.",
+    "path": "skills-library/on-demand/expo-native-ui/SKILL.md"
+  },
+  {
+    "name": "expo-project-structure",
+    "description": "Folder structure for a new Expo app. Use when scaffolding or laying out a new Expo project with Expo Router, or deciding where a file should live in one.",
+    "path": "skills-library/on-demand/expo-project-structure/SKILL.md"
+  },
+  {
+    "name": "expo-router",
+    "description": "Expo Router file-based navigation: routes, layouts, tabs, stacks, modals, params, typed routes, deep links. Use when adding screens, changing navigation, or debugging routing in Expo.",
+    "path": "skills-library/on-demand/expo-router/SKILL.md"
+  },
+  {
+    "name": "expo-upgrade",
+    "description": "Upgrade an Expo SDK version and fix the dependency or native config fallout. Use when bumping Expo, fixing prebuild and plugin errors, or resolving version-mismatch warnings.",
+    "path": "skills-library/on-demand/expo-upgrade/SKILL.md"
+  },
+  {
+    "name": "find-animation-opportunities",
+    "description": "Search a codebase or UI for places that don't animate but should, and reject everything that shouldn't. Use when the user asks 'what could be animated here?' or wants to 'make this feel more alive'.",
+    "path": "skills-library/on-demand/find-animation-opportunities/SKILL.md"
+  },
+  {
+    "name": "finetuning-method-selection",
+    "description": "Choose between prompting, RAG, LoRA, QLoRA, and full fine-tuning for a goal. Use when deciding whether a model needs training at all.",
+    "path": "skills-library/on-demand/finetuning-method-selection/SKILL.md"
+  },
+  {
+    "name": "fsharp-testing",
+    "description": "F# testing with xUnit, FsUnit, Unquote, and FsCheck property-based tests. Use when writing F# tests, property checks, or organising an F# test project.",
+    "path": "skills-library/on-demand/fsharp-testing/SKILL.md"
+  },
+  {
+    "name": "gestures",
+    "description": "Build drag, swipe, and sheet interactions that track the finger 1:1 and stay interruptible. Use when building or fixing anything the user drags, swipes, flings, holds, or dismisses with a gesture —.",
+    "path": "skills-library/on-demand/gestures/SKILL.md"
+  },
+  {
+    "name": "github-ops",
+    "description": "GitHub repository operations, automation, and management. Use when the user wants to manage GitHub issues, PRs, CI status, releases, contributors, stale items, or any GitHub operational task beyond.",
+    "path": "skills-library/on-demand/github-ops/SKILL.md"
+  },
+  {
+    "name": "gitops-workflow",
+    "description": "GitOps with Argo CD or Flux: repo layout, sync policy, promotion, drift. Use when deploying Kubernetes from git.",
+    "path": "skills-library/on-demand/gitops-workflow/SKILL.md"
+  },
+  {
+    "name": "golang-patterns",
+    "description": "Idiomatic Go (Golang): errors, interfaces, concurrency, module layout, package boundaries. Use when writing or reviewing Go code, tests, go.mod, or package structure.",
+    "path": "skills-library/on-demand/golang-patterns/SKILL.md"
+  },
+  {
+    "name": "golang-testing",
+    "description": "Go testing patterns including table-driven tests, subtests, benchmarks, fuzzing, and test coverage. Use when writing Go tests — table-driven cases, subtests, benchmarks, fuzzing, or coverage.",
+    "path": "skills-library/on-demand/golang-testing/SKILL.md"
+  },
+  {
+    "name": "graphql-schema",
+    "description": "Guide for designing and changing GraphQL schemas following industry best practices. Use this skill whenever you create or edit GraphQL SDL, such as a `schema.graphql` file or `typeDefs`, including.",
+    "path": "skills-library/on-demand/graphql-schema/SKILL.md"
+  },
+  {
+    "name": "grpo-rlvr-training",
+    "description": "GRPO and RLVR loops for reasoning tasks: rewards, grouping, advantage. Use when training with verifiable rewards.",
+    "path": "skills-library/on-demand/grpo-rlvr-training/SKILL.md"
+  },
+  {
+    "name": "helm-chart-scaffolding",
+    "description": "Scaffold and structure Helm charts: values, templates, helpers, dependencies. Use when packaging a Kubernetes app as a chart.",
+    "path": "skills-library/on-demand/helm-chart-scaffolding/SKILL.md"
+  },
+  {
+    "name": "hexagonal-architecture",
+    "description": "Ports and Adapters: domain boundaries, dependency inversion, testable use cases. Use when introducing or refactoring toward hexagonal architecture in any language.",
+    "path": "skills-library/on-demand/hexagonal-architecture/SKILL.md"
+  },
+  {
+    "name": "i18n-sync",
+    "description": "Translate and synchronize application JSON locale files using source-key usage, project terminology, and focused validation. Use when adding keys or languages, updating source copy, or reviewing.",
+    "path": "skills-library/on-demand/i18n-sync/SKILL.md"
+  },
+  {
+    "name": "improve-animations",
+    "description": "Survey a codebase's animation and motion code as a senior motion advisor, then produce a prioritized audit and self-contained. Use when the user asks to 'improve the animations', 'audit the motion'.",
+    "path": "skills-library/on-demand/improve-animations/SKILL.md"
+  },
+  {
+    "name": "interaction-design",
+    "description": "Interaction states, feedback, affordances, and microcopy for controls. Use when a component works but feels unclear or unresponsive.",
+    "path": "skills-library/on-demand/interaction-design/SKILL.md"
+  },
+  {
+    "name": "ios-icon-gen",
+    "description": "Generate iOS app icons as PNG imagesets for Xcode asset catalogs from SF Symbols (5000+ Apple-native) or Iconify API (275k+ open source. Use when generating icons, creating icon assets, adding icons.",
+    "path": "skills-library/on-demand/ios-icon-gen/SKILL.md"
+  },
+  {
+    "name": "jpa-patterns",
+    "description": "JPA/Hibernate entities, relationships, fetch strategy, transactions, auditing, pagination. Use when designing JPA entities or debugging N+1, lazy-loading, or pooling in Spring Boot.",
+    "path": "skills-library/on-demand/jpa-patterns/SKILL.md"
+  },
+  {
+    "name": "kotlin-exposed-patterns",
+    "description": "JetBrains Exposed: DSL and DAO queries, transactions, HikariCP, Flyway, repositories. Use when writing Exposed queries or wiring a Kotlin database layer.",
+    "path": "skills-library/on-demand/kotlin-exposed-patterns/SKILL.md"
+  },
+  {
+    "name": "kotlin-ktor-patterns",
+    "description": "Ktor server patterns: routing DSL, plugins, auth, Koin DI, kotlinx.serialization, WebSockets, testApplication. Use when building a Ktor server or debugging routes and auth.",
+    "path": "skills-library/on-demand/kotlin-ktor-patterns/SKILL.md"
+  },
+  {
+    "name": "kotlin-patterns",
+    "description": "Idiomatic Kotlin: null safety, data classes, coroutines, extension functions, DSLs, Gradle layout. Use when writing or reviewing Kotlin code or build.gradle.kts.",
+    "path": "skills-library/on-demand/kotlin-patterns/SKILL.md"
+  },
+  {
+    "name": "kotlin-testing",
+    "description": "Kotlin testing patterns with Kotest, MockK, coroutine testing, property-based testing, and Kover coverage. Use when writing Kotlin tests with Kotest or MockK, or testing coroutines and checking.",
+    "path": "skills-library/on-demand/kotlin-testing/SKILL.md"
+  },
+  {
+    "name": "langchain-architecture",
+    "description": "LangChain app structure: chains, tools, memory, retrievers, callbacks. Use when building an agent or RAG app on LangChain.",
+    "path": "skills-library/on-demand/langchain-architecture/SKILL.md"
+  },
+  {
+    "name": "laravel-patterns",
+    "description": "Laravel architecture patterns, routing/controllers, Eloquent ORM, service layers, queues, events, caching, and API resources for production apps. Use when building or reviewing Laravel apps —.",
+    "path": "skills-library/on-demand/laravel-patterns/SKILL.md"
+  },
+  {
+    "name": "laravel-security",
+    "description": "Laravel security best practices — authentication, authorization, Eloquent safety, CSRF, XSS prevention, API security, and secure deployment configurations. Use when reviewing Laravel auth, Eloquent.",
+    "path": "skills-library/on-demand/laravel-security/SKILL.md"
+  },
+  {
+    "name": "laravel-tdd",
+    "description": "Laravel testing with PHPUnit, Pest, factories, HTTP tests, and Sanctum auth. Use when writing Laravel tests or driving a feature test-first in a Laravel app.",
+    "path": "skills-library/on-demand/laravel-tdd/SKILL.md"
+  },
+  {
+    "name": "living-docs-governance",
+    "description": "Keep long-lived project docs from rotting with constitution, map, status, and history docs. Use when docs drift from code or agents lose context between sessions.",
+    "path": "skills-library/on-demand/living-docs-governance/SKILL.md"
+  },
+  {
+    "name": "llm-evaluation",
+    "description": "Evaluate LLM features: datasets, graders, regression suites, and quality gates. Use when measuring or preventing regressions in LLM output.",
+    "path": "skills-library/on-demand/llm-evaluation/SKILL.md"
+  },
+  {
+    "name": "load-and-stress-testing",
+    "description": "Design and execute load, stress, soak, spike, and chaos tests with k6 or Artillery to validate p95/p99 SLOs, connection pools, and graceful degradation.",
+    "path": "skills-library/on-demand/load-and-stress-testing/SKILL.md"
+  },
+  {
+    "name": "lora-qlora-recipes",
+    "description": "LoRA and QLoRA setup plus training troubleshooting: rank, alpha, target modules, LR, memory, and quality regressions when loss looks fine. Use when fine-tuning on limited GPUs.",
+    "path": "skills-library/on-demand/lora-qlora-recipes/SKILL.md"
+  },
+  {
+    "name": "mcp-builder",
+    "description": "Guide for creating high-quality MCP (Model Context Protocol) servers that enable LLMs to interact with external services through well-designed tools. Use when building MCP servers to integrate external APIs or services, ",
+    "path": "skills-library/on-demand/mcp-builder/SKILL.md"
+  },
+  {
+    "name": "mobile-android-design",
+    "description": "Android design conventions: Material, navigation, insets, adaptive layouts. Use when designing or reviewing an Android interface.",
+    "path": "skills-library/on-demand/mobile-android-design/SKILL.md"
+  },
+  {
+    "name": "mobile-ios-design",
+    "description": "iOS design conventions: navigation, sheets, safe areas, HIG patterns. Use when designing or reviewing an iOS interface.",
+    "path": "skills-library/on-demand/mobile-ios-design/SKILL.md"
+  },
+  {
+    "name": "mobile-native",
+    "description": "Make a web app feel native on a phone: viewport, safe areas, touch targets, scroll, momentum, standalone mode. Use when a mobile web app still feels like a site in a browser.",
+    "path": "skills-library/on-demand/mobile-native/SKILL.md"
+  },
+  {
+    "name": "mutation-testing",
+    "description": "Configures mewt or muton campaigns, analyzes surviving mutants, and investigates bugs exposed by testing gaps. Use when setting up mutation testing, reviewing campaign results, identifying equivalent mutants, or finding ",
+    "path": "skills-library/on-demand/mutation-testing/SKILL.md"
+  },
+  {
+    "name": "mysql-patterns",
+    "description": "MySQL and MariaDB schema, query, indexing, transaction, replication, and connection-pool patterns for production backends. Use when designing MySQL or MariaDB schemas and indexes, or when a query.",
+    "path": "skills-library/on-demand/mysql-patterns/SKILL.md"
+  },
+  {
+    "name": "neon-postgres",
+    "description": "Lakebase Postgres on Neon: connections, pooled vs direct, schema migrations, branching (reset-from-parent), autoscaling, scale-to-zero, instant restore, read replicas, IP allow lists, logical replication, egress optimiza",
+    "path": "skills-library/on-demand/neon-postgres/SKILL.md"
+  },
+  {
+    "name": "nestjs-patterns",
+    "description": "NestJS architecture patterns for modules, controllers, providers, DTO validation, guards, interceptors, config, and production-grade TypeScript backends. Use when building or reviewing a NestJS.",
+    "path": "skills-library/on-demand/nestjs-patterns/SKILL.md"
+  },
+  {
+    "name": "nuxt4-patterns",
+    "description": "Nuxt 4 app patterns for hydration safety, performance, route rules, lazy loading, and SSR-safe data fetching with useFetch and useAsyncData. Use when building or reviewing a Nuxt 4 app, or debugging.",
+    "path": "skills-library/on-demand/nuxt4-patterns/SKILL.md"
+  },
+  {
+    "name": "pdf",
+    "description": "Use this skill whenever the user wants to do anything with PDF files.",
+    "path": "skills-library/on-demand/pdf/SKILL.md"
+  },
+  {
+    "name": "pnpm",
+    "description": "Node.js package manager with strict dependency resolution. Use when running pnpm specific commands, configuring workspaces via pnpm-workspace.yaml, or managing dependencies with catalogs, patches, overrides, config depen",
+    "path": "skills-library/on-demand/pnpm/SKILL.md"
+  },
+  {
+    "name": "powershell-patterns",
+    "description": "Windows automation with PowerShell 7: pipelines, error handling, paths, jobs, REST, registry, services, Pester. Use when writing, reviewing, or debugging .ps1 scripts.",
+    "path": "skills-library/on-demand/powershell-patterns/SKILL.md"
+  },
+  {
+    "name": "pptx",
+    "description": "Create and edit PowerPoint decks with layouts, notes, and visuals. Use when the deliverable is a .pptx file rather than HTML slides.",
+    "path": "skills-library/on-demand/pptx/SKILL.md"
+  },
+  {
+    "name": "preference-optimization",
+    "description": "DPO and preference tuning: pairs, margins, and failure modes. Use when aligning a model to ranked outputs instead of labels.",
+    "path": "skills-library/on-demand/preference-optimization/SKILL.md"
+  },
+  {
+    "name": "prisma-client-api",
+    "description": "Prisma Client API reference covering model queries, filters, operators, and client methods. Use when writing database queries, using CRUD operations, filtering data, or configuring Prisma Client. Triggers on \"prisma quer",
+    "path": "skills-library/on-demand/prisma-client-api/SKILL.md"
+  },
+  {
+    "name": "prisma-database-setup",
+    "description": "Deprecated compatibility name for prisma-orm-setup. Use only when a user or existing integration explicitly invokes prisma-database-setup; otherwise select prisma-orm-setup.",
+    "path": "skills-library/on-demand/prisma-database-setup/SKILL.md"
+  },
+  {
+    "name": "privacy-and-pii-compliance",
+    "description": "Enforce PII redaction in logs/errors/telemetry, GDPR/CCPA deletion cascades, retention TTLs, data minimization, and immutable audit trails.",
+    "path": "skills-library/on-demand/privacy-and-pii-compliance/SKILL.md"
+  },
+  {
+    "name": "production-audit",
+    "description": "Production readiness audit from local evidence: failure modes, config, logging, secrets, rollout. Use before launch, after a large merge, or when asking what breaks in prod.",
+    "path": "skills-library/on-demand/production-audit/SKILL.md"
+  },
+  {
+    "name": "prompt-engineering-patterns",
+    "description": "Prompt patterns: structure, few-shot, decomposition, guardrails, evaluation. Use when writing or debugging prompts for an LLM feature.",
+    "path": "skills-library/on-demand/prompt-engineering-patterns/SKILL.md"
+  },
+  {
+    "name": "python-background-jobs",
+    "description": "Background work in Python: Celery, RQ, arq, retries, idempotency. Use when moving slow work out of a request path.",
+    "path": "skills-library/on-demand/python-background-jobs/SKILL.md"
+  },
+  {
+    "name": "python-configuration",
+    "description": "Python settings and env config: pydantic-settings, dotenv layering, validation, per-environment config, and secret externalization.",
+    "path": "skills-library/on-demand/python-configuration/SKILL.md"
+  },
+  {
+    "name": "python-observability",
+    "description": "Logging, metrics, and tracing for Python services. Use when adding visibility to a Python app.",
+    "path": "skills-library/on-demand/python-observability/SKILL.md"
+  },
+  {
+    "name": "python-packaging",
+    "description": "Python packaging: pyproject.toml, build backends, wheels, versioning, publishing. Use when packaging a library or CLI.",
+    "path": "skills-library/on-demand/python-packaging/SKILL.md"
+  },
+  {
+    "name": "python-performance-optimization",
+    "description": "Profile and speed up Python: cProfile, memory, vectorisation, caching. Use when Python code is slow or memory-hungry.",
+    "path": "skills-library/on-demand/python-performance-optimization/SKILL.md"
+  },
+  {
+    "name": "python-project-structure",
+    "description": "Python project layout: src versus flat, packages, entry points, tool config. Use when starting or reorganising a Python project.",
+    "path": "skills-library/on-demand/python-project-structure/SKILL.md"
+  },
+  {
+    "name": "python-resilience",
+    "description": "Retries, circuit breakers, timeouts, and graceful degradation in Python. Use when a Python service must survive dependency failure.",
+    "path": "skills-library/on-demand/python-resilience/SKILL.md"
+  },
+  {
+    "name": "python-resource-management",
+    "description": "Context managers, cleanup, connections, and file handles in Python. Use when resources leak or teardown is unreliable.",
+    "path": "skills-library/on-demand/python-resource-management/SKILL.md"
+  },
+  {
+    "name": "python-type-safety",
+    "description": "Type hints, mypy and pyright strictness, protocols, generics, TypedDict. Use when adding or fixing Python type coverage.",
+    "path": "skills-library/on-demand/python-type-safety/SKILL.md"
+  },
+  {
+    "name": "quantized-export",
+    "description": "Export quantized checkpoints (GGUF, AWQ, GPTQ) with quality checks. Use when shipping a fine-tuned model to inference.",
+    "path": "skills-library/on-demand/quantized-export/SKILL.md"
+  },
+  {
+    "name": "quarkus-patterns",
+    "description": "Quarkus 3.x LTS architecture patterns with Camel for messaging, RESTful API design, CDI services, data access with Panache, and async processing. Use for Java Quarkus backend work with event-driven.",
+    "path": "skills-library/on-demand/quarkus-patterns/SKILL.md"
+  },
+  {
+    "name": "rag-implementation",
+    "description": "Build retrieval-augmented generation: chunking, embeddings, retrieval, grounding, citations. Use when an LLM must answer from your own documents.",
+    "path": "skills-library/on-demand/rag-implementation/SKILL.md"
+  },
+  {
+    "name": "rails-patterns",
+    "description": "Ruby on Rails framework patterns for Rails 7.1+ and 8.x apps. Use when building or reviewing Rails apps, controllers, models, services, jobs, or views.",
+    "path": "skills-library/on-demand/rails-patterns/SKILL.md"
+  },
+  {
+    "name": "react-native-patterns",
+    "description": "React Native and Expo app patterns — Expo Router navigation, state separation (server/client/route/form), TanStack Query data fetching. Use when building or editing React Native / Expo screens.",
+    "path": "skills-library/on-demand/react-native-patterns/SKILL.md"
+  },
+  {
+    "name": "react-patterns",
+    "description": "React 18/19 patterns including hooks discipline, server/client component boundaries, Suspense + error boundaries, form actions, data. Use when writing or reviewing React components.",
+    "path": "skills-library/on-demand/react-patterns/SKILL.md"
+  },
+  {
+    "name": "react-view-transitions",
+    "description": "Animate between routes and states with the View Transitions API in React. Use when adding page or list transitions without a heavy animation library.",
+    "path": "skills-library/on-demand/react-view-transitions/SKILL.md"
+  },
+  {
+    "name": "redis-connections",
+    "description": "Redis client and connection guidance covering connection pooling, multiplexing, pipelining, client-side caching with RESP3, avoiding slow commands (KEYS, SMEMBERS, HGETALL), and tuning socket timeouts. Use when configuri",
+    "path": "skills-library/on-demand/redis-connections/SKILL.md"
+  },
+  {
+    "name": "redis-security",
+    "description": "Redis security guidance covering authentication (requirepass and ACL users), TLS, ACL-based least-privilege access control, restricting network exposure via bind and protected-mode, firewall rules, and disabling dangerou",
+    "path": "skills-library/on-demand/redis-security/SKILL.md"
+  },
+  {
+    "name": "refactor-module",
+    "description": "Split monolithic Terraform into reusable modules following HashiCorp module design. Use when a Terraform root grows unmaintainable or modules must be extracted or published.",
+    "path": "skills-library/on-demand/refactor-module/SKILL.md"
+  },
+  {
+    "name": "remove-animations",
+    "description": "Find the animations an interface doesn't need and remove them — motion on keyboard actions, high-frequency surfaces, functional data. Use when the user says the app 'feels slow', 'has too much.",
+    "path": "skills-library/on-demand/remove-animations/SKILL.md"
+  },
+  {
+    "name": "responsive-design",
+    "description": "Responsive layout: breakpoints, fluid type, container queries, overflow. Use when a layout breaks at other screen sizes.",
+    "path": "skills-library/on-demand/responsive-design/SKILL.md"
+  },
+  {
+    "name": "reverse-engineer-anything",
+    "description": "Reverse engineer native, managed, Electron, firmware, and browser targets. Use when explaining shipped behavior, comparing versions, or decompiling a binary or app.",
+    "path": "skills-library/on-demand/reverse-engineer-anything/SKILL.md"
+  },
+  {
+    "name": "rust-patterns",
+    "description": "Idiomatic Rust patterns, ownership, error handling, traits, concurrency, and best practices for building safe, performant applications. Use when writing or reviewing Rust code and ownership, error.",
+    "path": "skills-library/on-demand/rust-patterns/SKILL.md"
+  },
+  {
+    "name": "rust-testing",
+    "description": "Rust testing: unit, integration, async, property-based, and coverage. Use when writing Rust tests, tokio async tests, proptest cases, or adding coverage tooling.",
+    "path": "skills-library/on-demand/rust-testing/SKILL.md"
+  },
+  {
+    "name": "sarif-parsing",
+    "description": "Parses and processes SARIF files from static analysis tools like CodeQL, Semgrep, or other scanners. Triggers on \"parse sarif\", \"read scan results\", \"aggregate findings\", \"deduplicate alerts\", or \"process sarif output\". ",
+    "path": "skills-library/on-demand/sarif-parsing/SKILL.md"
+  },
+  {
+    "name": "scrapling-official",
+    "description": "Scrape web pages with Scrapling: anti-bot bypass, stealth headless browsing, spiders, adaptive scraping, JS rendering. Use when scraping, crawling, or web_fetch fails.",
+    "path": "skills-library/on-demand/scrapling-official/SKILL.md"
+  },
+  {
+    "name": "security-scan",
+    "description": "Scan your Claude Code configuration (.claude/ directory) for security vulnerabilities, misconfigurations, and injection risks using AgentShield. Use when auditing a .claude/ directory — AGENTS.md.",
+    "path": "skills-library/on-demand/security-scan/SKILL.md"
+  },
+  {
+    "name": "seo",
+    "description": "Audit, plan, and implement SEO improvements across technical SEO, on-page optimization, structured data, Core Web Vitals, and content strategy. Use when the user wants better search visibility, SEO.",
+    "path": "skills-library/on-demand/seo/SKILL.md"
+  },
+  {
+    "name": "shadcn",
+    "description": "Manages shadcn components and projects — adding, searching, fixing, debugging, styling, and composing UI, including chat interfaces. Provides project context, component docs, and usage examples. Applies when working with",
+    "path": "skills-library/on-demand/shadcn/SKILL.md"
+  },
+  {
+    "name": "slo-implementation",
+    "description": "Define SLIs and SLOs, error budgets, and alerts that follow them. Use when setting reliability targets or replacing noisy alerts.",
+    "path": "skills-library/on-demand/slo-implementation/SKILL.md"
+  },
+  {
+    "name": "springboot-patterns",
+    "description": "Spring Boot architecture patterns, REST API design, layered services, data access, caching, async processing, and logging. Use for Java Spring Boot backend work.",
+    "path": "skills-library/on-demand/springboot-patterns/SKILL.md"
+  },
+  {
+    "name": "springboot-security",
+    "description": "Spring Security best practices for authn/authz, validation, CSRF, secrets, headers, rate limiting, and dependency security in Java Spring Boot services. Use when reviewing Spring Security.",
+    "path": "skills-library/on-demand/springboot-security/SKILL.md"
+  },
+  {
+    "name": "strategic-compact",
+    "description": "Suggests manual context compaction at logical intervals to preserve context through task phases rather than arbitrary auto-compaction. Use when a session is approaching a context limit and a task.",
+    "path": "skills-library/on-demand/strategic-compact/SKILL.md"
+  },
+  {
+    "name": "stride-analysis-patterns",
+    "description": "Threat model with STRIDE: trust boundaries, data flow, per-category threats. Use when designing a security review for a system.",
+    "path": "skills-library/on-demand/stride-analysis-patterns/SKILL.md"
+  },
+  {
+    "name": "supabase",
+    "description": "Use when doing any task involving Supabase: Database, Auth, Edge Functions, Realtime, Storage, Vectors, Cron, Queues, RLS, migrations, supabase-js, @supabase/ssr, CLI, or logs.",
+    "path": "skills-library/on-demand/supabase/SKILL.md"
+  },
+  {
+    "name": "swiftui-patterns",
+    "description": "SwiftUI architecture patterns, state management with @Observable, view composition, navigation, performance optimization, and modern. Use when building or reviewing SwiftUI views, @Observable state.",
+    "path": "skills-library/on-demand/swiftui-patterns/SKILL.md"
+  },
+  {
+    "name": "tailwind-design-system",
+    "description": "Build a Tailwind design system: tokens, theme config, component variants, dark mode. Use when standardising Tailwind styling across an app.",
+    "path": "skills-library/on-demand/tailwind-design-system/SKILL.md"
+  },
+  {
+    "name": "terminal-ops",
+    "description": "Evidence-first repo execution workflow for ECC. Use when the user wants a command run, a repo checked, a CI failure debugged, or a narrow fix pushed with exact proof of what was executed and verified.",
+    "path": "skills-library/on-demand/terminal-ops/SKILL.md"
+  },
+  {
+    "name": "terraform-policy",
+    "description": "Write, test, or convert Terraform Policy files (.policy.hcl, .policytest.hcl, Sentinel to tfpolicy). Use when writing a policy, a policy test, or porting Sentinel rules.",
+    "path": "skills-library/on-demand/terraform-policy/SKILL.md"
+  },
+  {
+    "name": "terraform-style-guide",
+    "description": "Generate Terraform HCL code following HashiCorp's official style conventions and best practices. Use when writing, reviewing, or generating Terraform configurations.",
+    "path": "skills-library/on-demand/terraform-style-guide/SKILL.md"
+  },
+  {
+    "name": "terraform-test",
+    "description": "Comprehensive guide for writing and running Terraform tests. Use when creating test files (.tftest.hcl), writing test scenarios with run blocks, validating infrastructure behavior with assertions.",
+    "path": "skills-library/on-demand/terraform-test/SKILL.md"
+  },
+  {
+    "name": "threat-mitigation-mapping",
+    "description": "Map threats to concrete controls, owners, and residual risk. Use when a threat model needs mitigations rather than a list of worries.",
+    "path": "skills-library/on-demand/threat-mitigation-mapping/SKILL.md"
+  },
+  {
+    "name": "trace-to-training-data",
+    "description": "Turn production traces into training data with filtering and redaction. Use when building a dataset from real agent traffic.",
+    "path": "skills-library/on-demand/trace-to-training-data/SKILL.md"
+  },
+  {
+    "name": "ui-styling",
+    "description": "Build accessible interfaces with shadcn/ui on Radix: components, tokens, responsive layout, theming. Use when building UI with shadcn or implementing a design system.",
+    "path": "skills-library/on-demand/ui-styling/SKILL.md"
+  },
+  {
+    "name": "uv-package-manager",
+    "description": "uv for Python: environments, locking, workspaces, tool installs. Use when adopting uv or fixing dependency resolution.",
+    "path": "skills-library/on-demand/uv-package-manager/SKILL.md"
+  },
+  {
+    "name": "vector-index-tuning",
+    "description": "Tune vector indexes: HNSW and IVF parameters, recall versus latency, metadata filtering. Use when vector search is slow, inaccurate, or memory-hungry.",
+    "path": "skills-library/on-demand/vector-index-tuning/SKILL.md"
+  },
+  {
+    "name": "verification-loop",
+    "description": "Six-phase verification: build, typecheck, lint, tests with coverage, security grep, diff review. Use when verifying work after a feature or before a PR.",
+    "path": "skills-library/on-demand/verification-loop/SKILL.md"
+  },
+  {
+    "name": "vision-sft",
+    "description": "Supervised fine-tuning for vision-language models: data layout, freezing, evaluation. Use when fine-tuning a multimodal model.",
+    "path": "skills-library/on-demand/vision-sft/SKILL.md"
+  },
+  {
+    "name": "visual-design-foundations",
+    "description": "Type scale, spacing, colour, elevation, and grid fundamentals. Use when a UI looks off but the code is fine.",
+    "path": "skills-library/on-demand/visual-design-foundations/SKILL.md"
+  },
+  {
+    "name": "vite",
+    "description": "Vite build tool configuration, plugin API, SSR, and Vite 8 Rolldown migration. Use when working with Vite projects, vite.config.ts, Vite plugins, or building libraries/SSR apps with Vite.",
+    "path": "skills-library/on-demand/vite/SKILL.md"
+  },
+  {
+    "name": "vite-patterns",
+    "description": "Vite config, plugins, HMR, env vars, proxy, SSR, library mode, dep pre-bundling, build optimization. Use when editing vite.config, fixing HMR, or tuning a Vite build.",
+    "path": "skills-library/on-demand/vite-patterns/SKILL.md"
+  },
+  {
+    "name": "vue-patterns",
+    "description": "Vue 3 Composition API, component architecture, reactivity, Pinia, Vue Router, Nuxt SSR. Use when writing or reviewing Vue or Nuxt code, stores, or routes.",
+    "path": "skills-library/on-demand/vue-patterns/SKILL.md"
+  },
+  {
+    "name": "web-component-design",
+    "description": "Design and build reusable web components with slots, tokens, and variants. Use when creating a component library or design primitive.",
+    "path": "skills-library/on-demand/web-component-design/SKILL.md"
+  },
+  {
+    "name": "windows-desktop-e2e",
+    "description": "E2E testing for Windows native desktop apps (WPF, WinForms, Win32/MFC, Qt) using pywinauto and Windows UI Automation. Use when writing E2E tests for a Windows native desktop app with pywinauto or UI.",
+    "path": "skills-library/on-demand/windows-desktop-e2e/SKILL.md"
+  },
+  {
+    "name": "workers-best-practices",
+    "description": "Cloudflare Workers best practices for production applications. Use when writing, reviewing, or configuring Workers.",
+    "path": "skills-library/on-demand/workers-best-practices/SKILL.md"
+  },
+  {
+    "name": "write-swift",
+    "description": "Modern Swift: value types, Swift 6 data-race safety, approachable concurrency, @Observable. Use when writing, reviewing, or migrating Swift, or fixing concurrency errors.",
+    "path": "skills-library/on-demand/write-swift/SKILL.md"
+  },
+  {
+    "name": "xlsx",
+    "description": "Create, read, and edit Excel workbooks with formulas, formatting, and charts. Use when the task involves a spreadsheet, a .xlsx model, or a tabular report.",
+    "path": "skills-library/on-demand/xlsx/SKILL.md"
+  }
+]

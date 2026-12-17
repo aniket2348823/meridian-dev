@@ -1,0 +1,51 @@
+name: OpenCode Team Verification CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Bootstrap sanitized opencode.json for CI
+        run: cp opencode.example.json opencode.json
+
+      - name: Syntax check all plugins and scripts
+        run: |
+          for f in plugins/ecc-hooks/index.js plugins/caveman/plugin.js plugins/caveman/caveman-config.cjs scripts/lib/*.js scripts/checks/*.js scripts/evals/*.js; do
+            [ -f "$f" ] && node --check "$f"
+          done
+
+      - name: Structural, manifest & lane regression check
+        run: npm test
+
+      - name: Content security scan (skills, agents, commands, on-demand)
+        run: npm run scan
+
+      - name: Lane, audit, corpus discoverability & routing bench
+        run: |
+          node scripts/evals/audit-lanes.js
+          node scripts/evals/final-audit.js
+          node scripts/evals/probe-corpus.js
+          npm run bench
+
+      - name: Golden behavioral routing & fixture eval
+        run: npm run eval
