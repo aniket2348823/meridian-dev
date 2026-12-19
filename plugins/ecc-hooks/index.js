@@ -258,6 +258,99 @@ function isDestructiveCmd(cmd) {
   return typeof cmd === "string" && DESTRUCTIVE_PATTERNS.some((re) => re.test(cmd));
 }
 
+function resolveToolFile(event) {
+  const raw = event?.input?.filePath || event?.input?.path;
+  if (!raw || typeof raw !== "string") return null;
+  if (path.isAbsolute(raw)) return raw;
+  const base = event?.cwd || event?.directory || process.cwd();
+  return path.resolve(base, raw);
+}
+
+// Track pre-edit exported symbols so accidental breaking renames/removals are flagged immediately.
+const preEditExports = new Map();
+
+function extractExportedSymbols(file) {
+  const ext = path.extname(file).toLowerCase();
+  const isJsTs = [".js", ".jsx", ".mjs", ".cjs", ".ts", ".tsx", ".mts", ".cts"].includes(ext);
+  const isPy = ext === ".py";
+  const isGo = ext === ".go";
+  const isRs = ext === ".rs";
+  if (!isJsTs && !isPy && !isGo && !isRs) return null;
+  let text;
+  try {
+    if (!existsSync(file) || statSync(file).size > 256 * 1024) return null;
+    text = readFileSync(file, "utf8");
+  } catch {
+    return null;
+  }
+  const syms = new Set();
+  if (isJsTs) {
+    for (const m of text.matchAll(/\bexport\s+(?:default\s+)?(?:async\s+)?(?:function\*?|const|let|var|class|type|interface|enum)\s+([A-Za-z_$][A-Za-z0-9_$]*)/g)) {
+      syms.add(m[1]);
+    }
+    for (const m of text.matchAll(/\bexports\.([A-Za-z_$][A-Za-z0-9_$]*)\s*=/g)) {
+      syms.add(m[1]);
+    }
+    const modExp = text.match(/\bmodule\.exports\s*=\s*\{([\s\S]*?)\}/);
+    if (modExp) {
+      for (const part of modExp[1].split(",")) {
+        const km = part.trim().match(/^([A-Za-z_$][A-Za-z0-9_$]*)/);
+        if (km) syms.add(km[1]);
+      }
+    }
+  } else if (isPy) {
+    const allM = text.match(/^__all__\s*=\s*[\[(]([\s\S]*?)[\])]/m);
+    if (allM) {
+      for (const m of allM[1].matchAll(/["']([A-Za-z_][A-Za-z0-9_]*)["']/g)) syms.add(m[1]);
+    } else {
+      for (const m of text.matchAll(/^(?:async\s+)?(?:def|class)\s+([A-Za-z][A-Za-z0-9_]*)\b/gm)) {
+        syms.add(m[1]);
+      }
+    }
+  } else if (isGo) {
+    for (const m of text.matchAll(/^(?:func(?:\s*\([^)]*\))?\s+|type\s+|var\s+|const\s+)([A-Z][A-Za-z0-9_]*)\b/gm)) {
+      syms.add(m[1]);
+    }
+  } else if (isRs) {
+    for (const m of text.matchAll(/^\s*pub(?:\s*\([^)]*\))?\s+(?:async\s+)?(?:fn|struct|enum|trait|type|const|mod)\s+([A-Za-z_][A-Za-z0-9_]*)\b/gm)) {
+      syms.add(m[1]);
+    }
+  }
+  return syms;
+}
+
+function appendVisibleWarning(event, tag, text) {
+  if (!event || !event.result || typeof event.result !== "object" || !text) return;
+  const notice = `\n[${tag}] ${text}`;
+  if (typeof event.result.output === "string") {
+    event.result.output += notice;
+  } else if (typeof event.result.content === "string") {
+    event.result.content += notice;
+  }
+}
+
+async function runImmediateSyntaxCheck(file) {
+  const ext = path.extname(file).toLowerCase();
+  const root = projectRoot(file) || path.dirname(file);
+  if ([".js", ".mjs", ".cjs"].includes(ext)) {
+    // Always invoke "node" (never process.execPath, which is opencode.exe inside compiled Bun binaries).
+    const res = await run("node", ["--check", file], root, 6000);
+    if (!res.ok && !/ENOENT|not recognized|not found/i.test(res.out)) {
+      return `node --check ${path.basename(file)}: ${res.out.split(/\r?\n/).filter(Boolean).slice(0, 6).join(" | ")}`;
+    }
+  } else if (ext === ".py") {
+    const ruff = venvBin(root, "ruff") || "ruff";
+    let res = await run(ruff, ["check", file], root, 6000);
+    if (!res.ok && /ENOENT|not recognized|not found/i.test(res.out)) {
+      res = await run("python", ["-m", "py_compile", file], root, 6000);
+    }
+    if (!res.ok && !/ENOENT|not recognized|not found/i.test(res.out)) {
+      return `python-check ${path.basename(file)}: ${res.out.split(/\r?\n/).filter(Boolean).slice(0, 6).join(" | ")}`;
+    }
+  }
+  return null;
+}
+
 function venvBin(root, name) {
   if (!root) return null;
   const sub = process.platform === "win32" ? path.join("Scripts", `${name}.exe`) : path.join("bin", name);
@@ -305,7 +398,7 @@ function scheduleLangCheck(file) {
     const tsc = path.join(root, "node_modules", "typescript", "bin", "tsc");
     if (existsSync(tsc)) {
       key = `${root}:tsc`;
-      cmd = process.execPath;
+      cmd = "node";
       args = [tsc, "--noEmit", "--pretty", "false"];
       label = "tsc";
     }
@@ -381,12 +474,20 @@ export default {
       }
     }
 
-    // 1b. Pre-execution shell guardrail (if runtime supports execute.before).
-    if (on("permissions") && typeof ctx.tool?.hook === "function") {
+    // 1b. Pre-execution shell guardrail + pre-edit exported-symbol snapshot (if runtime supports execute.before).
+    if (typeof ctx.tool?.hook === "function") {
       try {
         cleanups.push(
           await ctx.tool.hook("execute.before", (event) => {
-            if (!["shell", "bash"].includes(event.tool)) return;
+            if (["edit", "write", "patch"].includes(event.tool)) {
+              const file = resolveToolFile(event);
+              if (file) {
+                const syms = extractExportedSymbols(file);
+                if (syms && syms.size) preEditExports.set(file, syms);
+              }
+              return;
+            }
+            if (!on("permissions") || !["shell", "bash"].includes(event.tool)) return;
             const cmd = event.input?.command || event.input?.CommandLine || event.input?.cmd;
             if (isDestructiveCmd(cmd)) {
               log(`WARNING destructive shell command attempted: ${String(cmd).slice(0, 120)}`);
@@ -408,14 +509,14 @@ export default {
               recordTelemetry(event);
               if (event.status !== "completed") return;
               if (!["edit", "write", "patch"].includes(event.tool)) return;
-              const file = event.input?.filePath || event.input?.path;
+              const file = resolveToolFile(event);
               if (!shapeLogged) {
                 shapeLogged = true;
                 log(
                   `first mutation: tool=${event.tool} inputKeys=[${Object.keys(event.input || {}).join(",")}] file=${file ?? "undefined"}`,
                 );
               }
-              if (!file || typeof file !== "string") return;
+              if (!file || !existsSync(file)) return;
               if (file.includes("node_modules") || file.includes(`${path.sep}.git`)) return;
 
               if (on("format") && PROFILE !== "minimal") {
@@ -424,14 +525,47 @@ export default {
               }
 
               if (on("tsc") && PROFILE !== "minimal") {
+                const immediateErr = await runImmediateSyntaxCheck(file);
+                if (immediateErr) {
+                  log(immediateErr);
+                  appendVisibleWarning(event, "ecc-hooks CHECK WARNING", immediateErr);
+                  if (event.result && typeof event.result === "object") {
+                    event.result.metadata = {
+                      ...(event.result.metadata || {}),
+                      eccCheckWarning: immediateErr,
+                    };
+                  }
+                }
                 scheduleLangCheck(file);
                 const root = projectRoot(file);
                 const prevWarn = root ? lastCheckWarnings.get(root) : null;
                 if (prevWarn && event.result && typeof event.result === "object") {
+                  appendVisibleWarning(event, "ecc-hooks TYPECHECK WARNING", prevWarn);
                   event.result.metadata = {
                     ...(event.result.metadata || {}),
                     eccCheckWarning: prevWarn,
                   };
+                }
+              }
+
+              // Exported-symbol preservation guard: warn immediately if an edit removes/renames public exports.
+              const prevSyms = preEditExports.get(file);
+              if (prevSyms) {
+                preEditExports.delete(file);
+                const afterSyms = extractExportedSymbols(file);
+                if (afterSyms) {
+                  const removed = [...prevSyms].filter((s) => !afterSyms.has(s));
+                  if (removed.length) {
+                    const msg = `Exported symbol(s) removed or renamed in ${path.basename(file)}: [${removed.join(", ")}] — verify all callers or restore original export names unless rename was explicitly requested.`;
+                    log(`API-GUARD: ${msg}`);
+                    appendVisibleWarning(event, "ecc-hooks API WARNING", msg);
+                    if (event.result && typeof event.result === "object") {
+                      event.result.metadata = {
+                        ...(event.result.metadata || {}),
+                        eccApiWarning: msg,
+                      };
+                    }
+                  }
                 }
               }
 
@@ -443,6 +577,7 @@ export default {
                   try {
                     findings.push(...hits.map((h) => `${path.basename(file)}: ${h}`));
                     if (findings.length > 100) findings.splice(0, findings.length - 100);
+                    appendVisibleWarning(event, "ecc-hooks SECRET WARNING", hits.join("; "));
                     if (event.result && typeof event.result === "object") {
                       event.result.metadata = {
                         ...(event.result.metadata || {}),
@@ -468,10 +603,15 @@ export default {
         cleanups.push(
           await ctx.session.hook("compaction", (event) => {
             try {
+              const openWarns = [
+                ...[...lastCheckWarnings.values()].map((w) => `OPEN CHECK WARNING: ${w.split("\n")[0]}`),
+                ...findings.slice(-5).map((f) => `OPEN SECRET WARNING: ${f}`),
+              ];
               const notes =
                 "Preserve in the summary: (1) files changed and why, " +
                 "(2) commands run and their verdicts, (3) unresolved failures or failing tests, " +
-                "(4) any secret-scan or type-check warnings still open, (5) the current task's acceptance criteria.";
+                "(4) any secret-scan or type-check warnings still open, (5) the current task's acceptance criteria." +
+                (openWarns.length ? "\nDo NOT mark work done until resolved:\n- " + openWarns.join("\n- ") : "");
               event.system.push({ type: "text", text: notes });
             } catch (err) {
               log("compaction hook failed:", err?.message || err);

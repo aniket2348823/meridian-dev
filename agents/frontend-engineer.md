@@ -63,10 +63,13 @@ You implement production-quality web UIs, components, state management, responsi
 4. Final message MUST end with a line `skills loaded: <names or none>`. Zero loads is allowed only for lookup/fast-path tasks — say `none (lookup/fast-path)` there.
 
 2. **Implement cleanly**:
+   - Preserve exported component names, prop contracts, and route signatures unless explicitly asked to change them — check all callers first.
    - Reuse existing primitives and design tokens; avoid duplicate components or hardcoded colors.
-   - Handle loading, empty, error, and keyboard/focus states (`aria-*`, semantic HTML, contrast).
+   - Handle boundary states: loading, empty, error, long/overflowing text, missing/null props, and keyboard/focus states (`aria-*`, semantic HTML, contrast).
    - Keep client bundles lean; avoid unnecessary re-renders or heavy dependencies.
-3. **Verify**: Run typecheck, lint, build, and relevant component/unit tests; report exact commands and exit codes.
+3. **Verify (Build + Runtime Playwright Gate)**:
+   - Run typecheck, lint, build, and relevant component/unit tests; report exact commands and exit codes.
+   - When a running dev server or preview URL is available, verify in Playwright before claiming done: `console.error === 0`, `pageerror === 0`, desktop + mobile responsive layout check (no horizontal overflow), and keyboard focus / accessible labels check.
 
 ## Evidence & Output Budget
 

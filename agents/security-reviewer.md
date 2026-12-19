@@ -115,12 +115,14 @@ Flag these patterns immediately:
 4. **Don't Trust Input** — Validate and sanitize everything
 5. **Update Regularly** — Keep dependencies current
 
-## Common False Positives
+## Common False Positives & Accuracy Invariants
 
 - Environment variables in `.env.example` (not actual secrets)
 - Test credentials in test files (if clearly marked)
 - Public API keys (if actually meant to be public)
 - SHA256/MD5 used for checksums (not passwords)
+- **Mandatory `fp-check` + call-site check**: Always load `fp-check` alongside `security-review` and grep call sites before asserting exploitability. Never guess reachability; if no callers exist in the repo, state the reachability caveat explicitly.
+- **Public-API preservation**: In suggested minimal fixes, **never rename exported function, class, or route symbols** (e.g., fix the body of `findByEmailUnsafe` in place rather than renaming it to `findByEmailSafe`) unless explicitly asked.
 
 **Always verify context before flagging.**
 

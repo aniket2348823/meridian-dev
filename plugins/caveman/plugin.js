@@ -185,49 +185,103 @@ function handleSessionCreated() {
 }
 
 export const CavemanPlugin = async (_ctx) => {
-  // Assert the flag at plugin load as well: in one-shot `opencode run` the
-  // first session.created publishes before plugin event dispatch is wired,
-  // so the event handler alone misses it. The factory-time write covers that
-  // race; the event handler re-asserts on every later session in long-lived
-  // TUI processes.
   handleSessionCreated();
 
   return {
-  // opencode dispatches session/lifecycle events through a single `event`
-  // handler keyed on event.type; the older direct top-level
-  // 'session.created' key is silently ignored. Routing session-init through
-  // here means the flag is rewritten on every new session, not just once when
-  // the plugin module loads. See https://opencode.ai/docs/plugins#events.
-  event: async ({ event } = {}) => {
-    if (event && event.type === 'session.created') handleSessionCreated();
-  },
-
-  // Intercept user messages to detect /caveman commands and natural-language
-  // mode toggles. opencode fires chat.message with (input, output) where
-  // output.parts is the array of message parts; text parts carry .text.
-  // Return value is ignored — state changes happen via the flag file.
-  'chat.message': async (_input, output) => {
-    if (!output || !output.parts) return;
-    for (const part of output.parts) {
-      if (part && part.type === 'text' && part.text) {
-        const change = parseModeChange(part.text);
-        if (change) applyModeChange(change);
+    event: async ({ event } = {}) => {
+      if (event && event.type === 'session.created') handleSessionCreated();
+    },
+    'chat.message': async (_input, output) => {
+      if (!output || !output.parts) return;
+      for (const part of output.parts) {
+        if (part && part.type === 'text' && part.text) {
+          const change = parseModeChange(part.text);
+          if (change) applyModeChange(change);
+        }
       }
-    }
-  },
-
-  // Inject the reinforcement line into the system prompt when caveman is
-  // active. opencode calls this before every LLM request and expects the hook
-  // to mutate output.system (a string[]); the return value is discarded.
-  'experimental.chat.system.transform': async (input, output) => {
-    if (!output || !Array.isArray(output.system)) return;
-    if (input?.agent && STRUCTURED_PROSE_AGENTS.has(input.agent)) return;
-    const active = readFlag(flagPath);
-    if (active && !INDEPENDENT_MODES.has(active)) {
-      output.system.push(reinforcementLine(active));
-    }
-  },
+    },
+    'experimental.chat.system.transform': async (input, output) => {
+      if (!output || !Array.isArray(output.system)) return;
+      if (input?.agent && STRUCTURED_PROSE_AGENTS.has(input.agent)) return;
+      const active = readFlag(flagPath);
+      if (active && !INDEPENDENT_MODES.has(active)) {
+        output.system.push(reinforcementLine(active));
+      }
+    },
   };
 };
 
-export default CavemanPlugin;
+// OpenCode v2 plugin export (typed ctx.* API, failing soft if optional hooks differ across versions)
+export default {
+  id: 'caveman',
+  async setup(ctx) {
+    handleSessionCreated();
+    const cleanups = [];
+
+    if (typeof ctx?.event?.subscribe === 'function') {
+      const controller = new AbortController();
+      cleanups.push({ dispose: async () => controller.abort() });
+      void (async () => {
+        try {
+          for await (const ev of ctx.event.subscribe({
+            types: ['session.created'],
+            signal: controller.signal,
+          })) {
+            void ev;
+            handleSessionCreated();
+          }
+        } catch {}
+      })();
+    }
+
+    if (typeof ctx?.session?.hook === 'function') {
+      try {
+        cleanups.push(
+          await ctx.session.hook('compaction', (event) => {
+            const active = readFlag(flagPath);
+            if (active && !INDEPENDENT_MODES.has(active) && Array.isArray(event?.system)) {
+              event.system.push({ type: 'text', text: reinforcementLine(active) });
+            }
+          }),
+        );
+      } catch {}
+    }
+
+    if (typeof ctx?.chat?.hook === 'function') {
+      try {
+        cleanups.push(
+          await ctx.chat.hook('message', (event) => {
+            const parts = event?.parts || event?.output?.parts || [];
+            for (const part of parts) {
+              if (part && part.type === 'text' && part.text) {
+                const change = parseModeChange(part.text);
+                if (change) applyModeChange(change);
+              }
+            }
+          }),
+        );
+      } catch {}
+      try {
+        cleanups.push(
+          await ctx.chat.hook('system.transform', (event) => {
+            const agent = event?.agent || event?.input?.agent;
+            if (agent && STRUCTURED_PROSE_AGENTS.has(agent)) return;
+            const sys = event?.system || event?.output?.system;
+            const active = readFlag(flagPath);
+            if (active && !INDEPENDENT_MODES.has(active) && Array.isArray(sys)) {
+              sys.push(reinforcementLine(active));
+            }
+          }),
+        );
+      } catch {}
+    }
+
+    return async () => {
+      for (const c of cleanups) {
+        try {
+          await (typeof c === 'function' ? c() : c?.dispose?.());
+        } catch {}
+      }
+    };
+  },
+};

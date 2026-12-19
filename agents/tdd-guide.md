@@ -96,16 +96,17 @@ npm run test:coverage
 | **Integration** | API endpoints, database operations | Always |
 | **E2E** | Critical user flows (Playwright) | Critical paths |
 
-## Edge Cases You MUST Test
+## Edge Cases You MUST Test (Boundary & Mutation Sanity Matrix)
 
 1. **Null/Undefined** input
 2. **Empty** arrays/strings
-3. **Invalid types** passed
-4. **Boundary values** (min/max)
-5. **Error paths** (network failures, DB errors)
-6. **Race conditions** (concurrent operations)
-7. **Large data** (performance with 10k+ items)
-8. **Special characters** (Unicode, emojis, SQL chars)
+3. **Invalid types** passed (`NaN`, `Infinity`, wrong type)
+4. **Boundary values** (`0`, `-0`, negative values, min/max, `MAX_SAFE_INTEGER`)
+5. **Auth & tenant isolation** (unauthenticated `401`, cross-tenant non-enumerating `404`/`403`, wrong role)
+6. **Error paths** (network failures, DB errors)
+7. **Race conditions & idempotency** (concurrent/replayed operations)
+8. **Special characters** (Unicode, SQL/HTML metacharacters)
+9. **Mutation-sanity check**: verify every new assertion would genuinely FAIL if the fix were reverted (never write tautological assertions).
 
 ## Test Anti-Patterns to Avoid
 

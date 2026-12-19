@@ -98,16 +98,52 @@ function parseLaneRows(cfg = CFG, registrySet = null) {
   return rows;
 }
 
-function routeA(laneRows, greps) {
+function skillDescMap(cfg = CFG) {
+  const map = new Map();
+  for (const s of loadDiskSkills(cfg)) {
+    map.set(s.name, String(s.description || '').toLowerCase());
+  }
+  return map;
+}
+
+function tokenAffinityScore(token, idx, greps, descMap) {
+  const low = token.toLowerCase();
+  const desc = descMap.get(token) || '';
+  // Primary lane process skill (idx === 0) carries a natural prior unless a specific
+  // domain skill has a direct lexical match (or strong multi-term description match).
+  let score = idx === 0 ? 35 : 0;
+  for (const raw of greps) {
+    const kw = String(raw || '').trim().toLowerCase();
+    if (!kw || kw.length < 3) continue;
+    const words = kw.split(/\s+/).filter(w => w.length >= 3);
+    const stem = kw.length >= 6 ? kw.slice(0, 6) : kw;
+    const kwRe = new RegExp('\\b' + kw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b', 'i');
+    if (low === kw) score += 70;
+    else if (kwRe.test(low) || (!kw.includes(' ') && low.includes(kw))) score += 55;
+    else if (!kw.includes(' ') && stem.length >= 5 && low.includes(stem)) score += 45;
+    else if (words.length > 1 && words.some(w => low.includes(w))) score += 45;
+    else if (desc && kwRe.test(desc)) score += 20;
+  }
+  return score;
+}
+
+function routeA(laneRows, greps, cfg = CFG) {
   const cands = [];
   const agents = [];
+  const descMap = skillDescMap(cfg);
   for (const row of laneRows) {
     const hit = greps.some(kw => {
       const re = new RegExp('\\b' + String(kw).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b', 'i');
       return row.signals.some(s => re.test(s));
     });
     if (hit) {
-      for (const t of row.tokens) if (!cands.includes(t)) cands.push(t);
+      // Rank tokens inside the matched lane by direct lexical affinity to the query keywords,
+      // keeping original column order (process skill first) as the tie-breaker.
+      const ranked = row.tokens
+        .map((t, idx) => ({ t, idx, score: tokenAffinityScore(t, idx, greps, descMap) }))
+        .sort((a, b) => (b.score - a.score) || (a.idx - b.idx))
+        .map(x => x.t);
+      for (const t of ranked) if (!cands.includes(t)) cands.push(t);
       for (const a of row.agents) if (!agents.includes(a)) agents.push(a);
     }
   }

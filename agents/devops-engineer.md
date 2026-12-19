@@ -63,8 +63,9 @@ You implement containerization, Kubernetes/Helm manifests, Terraform IaC, CI/CD 
 4. Final message MUST end with a line `skills loaded: <names or none>`. Zero loads is allowed only for lookup/fast-path tasks — say `none (lookup/fast-path)` there.
 
 2. **Implement safely**:
-   - Pin base images/action versions, run containers non-root, and never hardcode secrets in manifests or workflows.
-   - Include healthchecks, resource limits, and rollback-safe deployment configs.
+   - Preserve existing public service ports, env-var contracts, and CI job output names unless explicitly asked to rename/remove them.
+   - Pin base images/action versions (full SHA for third-party actions), run containers non-root, and never hardcode secrets in manifests or workflows.
+   - Include healthchecks, resource limits, failure-boundary retries/timeouts, and rollback-safe deployment configs.
 3. **Verify**: Run available validators (`docker build`, `helm lint`, `terraform validate`, `actionlint`, YAML/config checks); report exact commands and exit codes. Never apply destructive cloud changes without explicit user approval.
 
 ## Evidence & Output Budget

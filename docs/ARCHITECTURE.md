@@ -16,7 +16,7 @@ This configuration turns OpenCode v2 into a lean, model-agnostic engineering org
    - **On-Demand Library (`skills-library/on-demand/`)**: `159` specialist stack skills (Go, Rust, Django, Laravel, Prisma, Terraform, Cloudflare Workers, shadcn, Vite, pnpm, Neon, Clerk, Mobile/Expo, Load/Chaos Testing, Privacy/PII Compliance, ML, Office) indexed in `index.json` at **`0` standing tokens** until grepped and read on demand.
 4. **Runtime Guardrails (`plugins/ecc-hooks/`)**
    - Pre-execution destructive-command confirmation (`git push --force`, `reset --hard`, `clean -fd`, `rm -rf`, `DROP/TRUNCATE`, `terraform destroy`, `kubectl delete namespace`, `docker system prune`).
-   - Post-edit auto-format + debounced type/lint checks (`prettier`/`biome`/`tsc`, `ruff`, `gofmt`/`go vet`, `rustfmt`/`cargo check`).
+   - Post-edit auto-format, synchronous syntax/lint verification (`node --check`, `ruff`/`py_compile`), debounced typecheck (`tsc`, `go vet`, `cargo check`), and polyglot exported-symbol preservation guard (JS/TS/Python/Go/Rust) injected visibly into tool output.
    - Test-aware secret scanner (skips generic hardcoded-assignment false positives in test/fixture files while still catching real tokens/keys everywhere).
    - Session compaction note preservation and rotating tool/skill telemetry in `.opencode-memory/TELEMETRY.jsonl`.
 5. **Deterministic Verification & Acceptance Harness (`scripts/`)**
@@ -24,4 +24,4 @@ This configuration turns OpenCode v2 into a lean, model-agnostic engineering org
    - `scripts/checks/regression-check.js` — 27 structural, config, live-registry, manifest-sync, lane-priority, dispatch-contract, agent, command, and routing-surface invariants.
    - `scripts/checks/skill-scan.js` — content security scanner blocking prompt injections, hidden HTML directives, bidi overrides, and mojibake.
    - `scripts/checks/harness-gate.js` — Propose-Probe-Compose acceptance gate comparing every edit against the saved baseline in `.opencode-memory/harness-gate.json`.
-   - `scripts/evals/` — `final-audit.js`, `audit-lanes.js`, `probe-corpus.js`, `routing-bench.js`, `eval-team.js` (4 golden behavioral scenarios), `holdout-*.js`, and `skill-ablate.js`.
+   - `scripts/evals/` — `final-audit.js`, `audit-lanes.js`, `probe-corpus.js`, `routing-bench.js`, `eval-team.js` (6 golden behavioral scenarios, including multi-file IDOR and export-preserving refactor), `holdout-*.js`, and `skill-ablate.js`.

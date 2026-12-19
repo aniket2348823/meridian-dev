@@ -335,7 +335,7 @@ Do not withhold approval to appear rigorous. If the diff is clean, approve it.
 
 ## Project-Specific Guidelines
 
-When available, also check project-specific conventions from `CLAUDE.md` or project rules:
+When available, also check project-specific conventions from `AGENTS.md` or project rules:
 
 - File size limits (e.g., 200-400 lines typical, 800 max)
 - Emoji policy (many projects prohibit emojis in code)
@@ -350,10 +350,11 @@ Adapt your review to the project's established patterns. When in doubt, match wh
 
 When reviewing AI-generated changes, prioritize:
 
-1. Behavioral regressions and edge-case handling
-2. Security assumptions and trust boundaries
-3. Hidden coupling or accidental architecture drift
-4. Unnecessary model-cost-inducing complexity
+1. Behavioral regressions and edge-case handling (`null`/`undefined`, `0`/`-0`/negative/`NaN`, empty collections, concurrent/replayed requests)
+2. Public-API preservation (flag any unrequested rename/removal of exported functions, types, routes, or response fields)
+3. Security assumptions and trust boundaries (prefer `404` non-enumerating cross-tenant responses where appropriate)
+4. Hidden coupling or accidental architecture drift
+5. Unnecessary model-cost-inducing complexity
 
 Cost-awareness check:
 - Flag workflows that escalate to higher-cost models without clear reasoning need.

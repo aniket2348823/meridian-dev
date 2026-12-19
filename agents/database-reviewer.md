@@ -24,10 +24,10 @@ permissions:
     effect: allow
   - action: read
     resource: "*.env"
-    effect: ask
+    effect: deny
   - action: read
     resource: "*.env.*"
-    effect: ask
+    effect: deny
   - action: question
     resource: "*"
     effect: deny
@@ -93,6 +93,11 @@ psql -c "SELECT indexrelname, idx_scan, idx_tup_read FROM pg_stat_user_indexes O
 - RLS policy columns indexed
 - Least privilege access — no `GRANT ALL` to application users
 - Public schema permissions revoked
+
+### 4. Zero-Downtime Migration & Contract Safety (CRITICAL)
+- Preserve public schema contracts: never drop/rename live columns or tables in a single step — require expand-contract across separate deploys so rolling instances never hit `42703` errors.
+- Require `CREATE INDEX CONCURRENTLY` in its own non-transactional migration (plus `pg_index.indisvalid` cleanup check on failure) — never combine DDL (`ALTER TABLE`) and index builds in one transaction.
+- Enforce bounded `SET LOCAL lock_timeout` + `statement_timeout` with retry-on-`55P03` for `ACCESS EXCLUSIVE` DDL, and explicit rollback/archive plans before destructive drops.
 
 ## Key Principles
 

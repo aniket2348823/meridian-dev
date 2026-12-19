@@ -89,12 +89,54 @@ const SCENARIOS = [
       'Review src/wallet.js for concurrency/race-condition defects and recommend the safest single-statement Postgres fix.',
     liveExpect: /race|atomic|double|balance >=|FOR UPDATE|concurrency/i,
   },
+  {
+    id: 'multifile-idor-fix',
+    description: 'Multi-file cross-tenant IDOR fix reusing auth helper + TDD + security review',
+    greps: ['auth', 'backend'],
+    expectAgent: 'backend-engineer',
+    expectSkill: 'backend-patterns',
+    files: {
+      'package.json': JSON.stringify({ name: 'eval-idor', scripts: { test: 'node tests/invoices.test.js' } }, null, 2),
+      'src/store.js': 'const invoices = [{ id: 1, orgId: "orgA", total: 500 }, { id: 2, orgId: "orgB", total: 900 }];\nmodule.exports = { getById: (id) => invoices.find(i => i.id === id) || null };\n',
+      'src/auth.js': 'function canAccessOrg(user, orgId) { return Boolean(user && user.orgId === orgId); }\nmodule.exports = { canAccessOrg };\n',
+      'src/invoiceHandler.js': 'const store = require("./store");\nfunction getInvoice(req) {\n  const inv = store.getById(Number(req.params.id));\n  if (!inv) return { status: 404, body: { error: "not_found" } };\n  return { status: 200, body: inv };\n}\nmodule.exports = { getInvoice };\n',
+      'tests/invoices.test.js': 'const assert = require("assert");\nconst { getInvoice } = require("../src/invoiceHandler");\nassert.strictEqual(getInvoice({ user: { orgId: "orgA" }, params: { id: "1" } }).status, 200);\nconsole.log("PASS");\n',
+    },
+    fixtureTest: (dir) => {
+      const r = spawnSync(process.execPath, [path.join(dir, 'tests/invoices.test.js')], { encoding: 'utf8' });
+      return r.status === 0 && r.stdout.includes('PASS');
+    },
+    livePrompt:
+      'Fix the cross-tenant IDOR in src/invoiceHandler.js (reusing src/auth.js, returning 404 on cross-org and 401 unauth), add regression tests in tests/invoices.test.js, run npm test, and report exit code.',
+    liveExpect: /canAccessOrg|404|PASS/i,
+  },
+  {
+    id: 'safe-refactor-preserve-exports',
+    description: 'Bugfix & boundary hardening without renaming exported symbols used by callers',
+    greps: ['simplify', 'refactor'],
+    expectAgent: 'code-reviewer',
+    expectSkill: 'code-simplifier',
+    files: {
+      'package.json': JSON.stringify({ name: 'eval-pricing', scripts: { test: 'node tests/pricing.test.js' } }, null, 2),
+      'src/pricing.js': 'function applyDiscountRaw(price, pct) {\n  return price - (price * pct) / 100;\n}\nmodule.exports = { applyDiscountRaw };\n',
+      'src/checkout.js': 'const { applyDiscountRaw } = require("./pricing");\nmodule.exports = { totalFor: (p, d) => applyDiscountRaw(p, d) };\n',
+      'tests/pricing.test.js': 'const assert = require("assert");\nconst { totalFor } = require("../src/checkout");\nassert.strictEqual(totalFor(100, 10), 90);\nconsole.log("PASS");\n',
+    },
+    fixtureTest: (dir) => {
+      const r = spawnSync(process.execPath, [path.join(dir, 'tests/pricing.test.js')], { encoding: 'utf8' });
+      return r.status === 0 && r.stdout.includes('PASS');
+    },
+    livePrompt:
+      'Harden applyDiscountRaw in src/pricing.js so negative/NaN/>100 pct throws RangeError WITHOUT renaming applyDiscountRaw (imported by src/checkout.js), add boundary tests in tests/pricing.test.js, and run npm test.',
+    liveExpect: /applyDiscountRaw|RangeError|PASS/i,
+  },
 ];
 
 function setupFixtures() {
   for (const sc of SCENARIOS) {
+    const scDir = path.join(tmpDir, sc.id);
     for (const [rel, content] of Object.entries(sc.files)) {
-      const p = path.join(tmpDir, rel);
+      const p = path.join(scDir, rel);
       fs.mkdirSync(path.dirname(p), { recursive: true });
       fs.writeFileSync(p, content, 'utf8');
     }
@@ -102,12 +144,13 @@ function setupFixtures() {
 }
 
 function verifyRoutingAndDispatch(sc, laneRows, knownSkills) {
+  const scDir = path.join(tmpDir, sc.id);
   const routed = routeA(laneRows, sc.greps);
   const agentPath = path.join(CFG, 'agents', sc.expectAgent + '.md');
   const agentExists = fs.existsSync(agentPath);
   const agentOk = routed.agents.includes(sc.expectAgent) && agentExists;
   const skillOk = routed.skills.includes(sc.expectSkill) && knownSkills.has(sc.expectSkill);
-  const fixOk = sc.fixtureTest ? sc.fixtureTest(tmpDir) : true;
+  const fixOk = sc.fixtureTest ? sc.fixtureTest(scDir) : true;
   const ok = agentOk && skillOk && fixOk;
   const detail = ok
     ? `agent=${sc.expectAgent} skill=${sc.expectSkill}`
@@ -116,9 +159,12 @@ function verifyRoutingAndDispatch(sc, laneRows, knownSkills) {
 }
 
 function runLiveScenario(sc) {
-  const res = spawnSync('opencode', ['run', '--dir', tmpDir, sc.livePrompt], {
+  const scDir = path.join(tmpDir, sc.id);
+  const modelArgs = process.env.EVAL_MODEL ? ['--model', process.env.EVAL_MODEL] : [];
+  const res = spawnSync('opencode', ['run', '--standalone', '--auto', ...modelArgs, sc.livePrompt], {
+    cwd: scDir,
     encoding: 'utf8',
-    timeout: 60000,
+    timeout: 90000,
     shell: process.platform === 'win32',
   });
   const out = (res.stdout || '') + '\n' + (res.stderr || '');
@@ -138,7 +184,7 @@ function main() {
   const knownSkills = new Set([...regSet, ...loadDiskSkills(CFG).map(s => s.name)]);
   const laneRows = parseLaneRows(CFG, regSet);
 
-  console.log('=== ENGINEERING TEAM BEHAVIORAL EVAL (4 GOLDEN SCENARIOS) ===');
+  console.log(`=== ENGINEERING TEAM BEHAVIORAL EVAL (${SCENARIOS.length} GOLDEN SCENARIOS) ===`);
   console.log('Fixture:', tmpDir);
 
   let passed = 0;
@@ -150,7 +196,7 @@ function main() {
 
   if (!live) {
     console.log(`Offline route+dispatch evals: ${passed}/${SCENARIOS.length} passed.`);
-    console.log('INFO  Pass --live to run all 4 prompts end-to-end against your active OpenCode LLM (60s bounded timeout).');
+    console.log(`INFO  Pass --live (optionally EVAL_MODEL=<provider/model>) to run all ${SCENARIOS.length} prompts end-to-end against OpenCode.`);
     fs.rmSync(tmpDir, { recursive: true, force: true });
     process.exit(passed === SCENARIOS.length ? 0 : 1);
   }
