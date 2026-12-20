@@ -205,8 +205,18 @@ function shellArg(s) {
 
 const NPX = (() => {
   try {
-    return spawnSync('where.exe', ['npx']).stdout.toString().split(/\r?\n/)
-      .map((x) => x.trim()).find((x) => x.toLowerCase().endsWith('.cmd')) || null;
+    if (process.platform === 'win32') {
+      const r = spawnSync('where.exe', ['npx'], { encoding: 'utf8', windowsHide: true });
+      if (r.status === 0 && r.stdout) {
+        return r.stdout.split(/\r?\n/).map((x) => x.trim()).find((x) => x.toLowerCase().endsWith('.cmd')) || 'npx';
+      }
+      return 'npx';
+    }
+    const r = spawnSync('which', ['npx'], { encoding: 'utf8' });
+    if (r.status === 0 && r.stdout) {
+      return r.stdout.split(/\r?\n/).map((x) => x.trim()).find(Boolean) || 'npx';
+    }
+    return 'npx';
   } catch (e) {
     return null;
   }

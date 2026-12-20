@@ -43,11 +43,31 @@ function shellArg(s) {
   return '"' + String(s).replace(/[^A-Za-z0-9 .+_/-]+/g, ' ').trim() + '"';
 }
 
-const NPX = spawnSync('where.exe', ['npx']).stdout.toString().split(/\r?\n/).map(x => x.trim()).find(x => x.toLowerCase().endsWith('.cmd'));
-console.log(`npx: ${NPX}`);
+function resolveNpx() {
+  try {
+    if (process.platform === 'win32') {
+      const r = spawnSync('where.exe', ['npx'], { encoding: 'utf8', windowsHide: true });
+      if (r.status === 0 && r.stdout) {
+        return r.stdout.split(/\r?\n/).map(x => x.trim()).find(x => x.toLowerCase().endsWith('.cmd')) || 'npx';
+      }
+      return 'npx';
+    }
+    const r = spawnSync('which', ['npx'], { encoding: 'utf8' });
+    if (r.status === 0 && r.stdout) {
+      return r.stdout.split(/\r?\n/).map(x => x.trim()).find(Boolean) || 'npx';
+    }
+    return 'npx';
+  } catch {
+    return null;
+  }
+}
+
+const NPX = WITH_B ? resolveNpx() : null;
+if (WITH_B) console.log(`npx: ${NPX}`);
 
 function routeB(prompt) {
   return new Promise(resolve => {
+    if (!NPX) return resolve([]);
     let p;
     try {
       p = spawn(NPX, ['-y', 'skills', 'find', shellArg(prompt)],
