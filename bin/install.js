@@ -287,9 +287,17 @@ function printList() {
   }
 }
 
+function isSubPath(parent, child) {
+  const rel = path.relative(path.resolve(parent), path.resolve(child));
+  return rel === '' || (!rel.startsWith('..') && !path.isAbsolute(rel));
+}
+
 function copyDirSync(src, dst, { dryRun, excludeNames = new Set() } = {}) {
   let count = 0;
   if (!fs.existsSync(src)) return count;
+  if (isSubPath(src, dst)) {
+    throw new Error(`Refusing to copy directory into itself: ${src} -> ${dst}`);
+  }
   if (!dryRun) fs.mkdirSync(dst, { recursive: true });
   for (const entry of fs.readdirSync(src, { withFileTypes: true })) {
     if (EXCLUDE_DIRS.has(entry.name) || excludeNames.has(entry.name)) continue;
@@ -314,7 +322,7 @@ function upsertFencedFile(filePath, content, { dryRun, force }) {
   if (!existed || force) {
     if (!dryRun) {
       fs.mkdirSync(path.dirname(filePath), { recursive: true });
-      fs.writeFileSync(filePath, force ? content : wrapped, 'utf8');
+      fs.writeFileSync(filePath, wrapped, 'utf8');
     }
     return existed ? 'overwrote' : 'created';
   }
@@ -370,7 +378,14 @@ function main() {
   console.log(`${tag}Meridian Dev -> ${spec.label} (scope=${scope})`);
   console.log(`${tag}Destination root: ${plan.root}`);
 
+  // Prevent modifying or uninstalling the source repository itself
+  const sameRoot = path.resolve(plan.root) === path.resolve(SRC_ROOT);
+
   if (opts.uninstall) {
+    if (sameRoot) {
+      console.error(`Refusing to --uninstall inside the source repository itself (${SRC_ROOT}). Pass --dest <target-dir>.`);
+      process.exit(1);
+    }
     const instStatus = removeFencedBlock(plan.instructions, { dryRun: opts.dryRun });
     console.log(`  ${tag}instructions (${instStatus}): ${plan.instructions}`);
     if (plan.cursorRule && fs.existsSync(plan.cursorRule)) {
@@ -380,9 +395,6 @@ function main() {
     console.log(`${tag}Uninstall complete (copied skill/agent folders left intact if shared with other setups).`);
     process.exit(0);
   }
-
-  // Prevent copying a directory onto itself (e.g., running --target opencode from ~/.config/opencode)
-  const sameRoot = path.resolve(plan.root) === path.resolve(SRC_ROOT);
 
   // 1. Primary instructions file (AGENTS.md / CLAUDE.md / GEMINI.md / copilot-instructions.md / rules)
   if (!sameRoot) {
