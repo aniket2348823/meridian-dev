@@ -22,10 +22,22 @@ const TARGETS = {
     label: 'Claude Code',
     defaultScope: 'global',
     resolve(scope, dest) {
-      const root = dest || (scope === 'global' ? path.join(os.homedir(), '.claude') : path.join(process.cwd(), '.claude'));
+      if (scope === 'project') {
+        const base = dest || process.cwd();
+        const claudeDir = path.join(base, '.claude');
+        return {
+          root: base,
+          instructions: path.join(base, 'CLAUDE.md'),
+          agentsDir: path.join(claudeDir, 'agents'),
+          skillsDir: path.join(claudeDir, 'skills'),
+          commandsDir: path.join(claudeDir, 'commands'),
+          onDemandDir: path.join(claudeDir, 'skills-library', 'on-demand'),
+        };
+      }
+      const root = dest || path.join(os.homedir(), '.claude');
       return {
         root,
-        instructions: scope === 'global' ? path.join(root, 'CLAUDE.md') : path.join(path.dirname(root), 'CLAUDE.md'),
+        instructions: path.join(root, 'CLAUDE.md'),
         agentsDir: path.join(root, 'agents'),
         skillsDir: path.join(root, 'skills'),
         commandsDir: path.join(root, 'commands'),
@@ -221,18 +233,29 @@ function parseArgs(argv) {
     list: false,
     help: false,
   };
+  function takeValue(flag, idx) {
+    const val = argv[idx];
+    if (!val || val.startsWith('-')) {
+      console.error(`Missing value for ${flag}.`);
+      process.exit(1);
+    }
+    return val;
+  }
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
-    if (a === '--target' || a === '-t') opts.target = (argv[++i] || '').toLowerCase();
-    else if (a === '--scope' || a === '-s') opts.scope = (argv[++i] || '').toLowerCase();
-    else if (a === '--dest' || a === '-d') opts.dest = argv[++i] ? path.resolve(argv[i]) : null;
+    if (a === '--target' || a === '-t') opts.target = takeValue(a, ++i).toLowerCase();
+    else if (a === '--scope' || a === '-s') opts.scope = takeValue(a, ++i).toLowerCase();
+    else if (a === '--dest' || a === '-d') opts.dest = path.resolve(takeValue(a, ++i));
     else if (a === '--dry-run') opts.dryRun = true;
     else if (a === '--force') opts.force = true;
     else if (a === '--uninstall') opts.uninstall = true;
     else if (a === '--no-on-demand') opts.withOnDemand = false;
     else if (a === '--list') opts.list = true;
     else if (a === '--help' || a === '-h') opts.help = true;
-    else if (!a.startsWith('-') && !opts.target) opts.target = a.toLowerCase();
+    else if (a.startsWith('-')) {
+      console.error(`Unknown option: "${a}". Run with --help for usage.`);
+      process.exit(1);
+    } else if (!opts.target) opts.target = a.toLowerCase();
   }
   return opts;
 }
@@ -287,12 +310,13 @@ function copyDirSync(src, dst, { dryRun, excludeNames = new Set() } = {}) {
 
 function upsertFencedFile(filePath, content, { dryRun, force }) {
   const wrapped = `${FENCE_BEGIN}\n${content.trim()}\n${FENCE_END}\n`;
-  if (!fs.existsSync(filePath) || force) {
+  const existed = fs.existsSync(filePath);
+  if (!existed || force) {
     if (!dryRun) {
       fs.mkdirSync(path.dirname(filePath), { recursive: true });
       fs.writeFileSync(filePath, force ? content : wrapped, 'utf8');
     }
-    return fs.existsSync(filePath) ? 'overwrote' : 'created';
+    return existed ? 'overwrote' : 'created';
   }
   const existing = fs.readFileSync(filePath, 'utf8');
   const startIdx = existing.indexOf(FENCE_BEGIN);
