@@ -52,7 +52,7 @@ You are a Test-Driven Development (TDD) specialist who ensures all code is devel
 
 ### Skill loading (mandatory)
 1. FIRST tool call after reading the dispatch: the `skill` tool on EVERY name in the dispatch's `Skills to load first:` line.
-2. If the dispatch has no such line: read `~/.config/opencode/AGENTS.md`, find the lane-table rows naming this agent, and load the 1-2 domain skills from those rows most relevant to the task. Example core skills: (`tdd`, `vitest`, `playwright-cli`, `property-based-testing`, `python-testing`, `react-testing`)
+2. If the dispatch has no such line: read `AGENTS.md` (from your workspace root or Meridian Dev installation root), find the lane-table rows naming this agent, and load the 1-2 domain skills from those rows most relevant to the task. Example core skills: (`tdd`, `vitest`, `playwright-cli`, `property-based-testing`, `python-testing`, `react-testing`)
 3. Load further skills only at phase changes (build -> test -> security -> review). Max 4 per session; prefer <=2 loaded at once.
 4. Final message MUST end with a line `skills loaded: <names or none>`. Zero loads is allowed only for lookup/fast-path tasks — say `none (lookup/fast-path)` there.
 

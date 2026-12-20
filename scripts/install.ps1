@@ -1,7 +1,12 @@
-﻿# Cross-platform Windows bootstrap for ~/.config/opencode
+﻿# Cross-platform Windows bootstrap for Meridian Dev (OpenCode native or any --target <tool>)
 $ErrorActionPreference = "Stop"
 $Root = Split-Path -Parent $PSScriptRoot
 Set-Location $Root
+
+if ($args.Count -gt 0 -and ($args[0] -in @("--target", "-t", "--list", "--help", "-h"))) {
+  & node (Join-Path $Root "bin\install.js") @args
+  exit $LASTEXITCODE
+}
 
 function Invoke-Checked {
   param([string]$Label, [scriptblock]$Cmd)

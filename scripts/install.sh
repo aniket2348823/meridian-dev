@@ -4,6 +4,11 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
 
+# If user passes --target / --list / --help, delegate directly to the universal installer
+if [ "${1:-}" = "--target" ] || [ "${1:-}" = "-t" ] || [ "${1:-}" = "--list" ] || [ "${1:-}" = "--help" ] || [ "${1:-}" = "-h" ]; then
+  exec node "$ROOT/bin/install.js" "$@"
+fi
+
 echo "[1/5] Installing Node dependencies..."
 npm install
 

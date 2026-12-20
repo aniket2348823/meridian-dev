@@ -1,6 +1,6 @@
 # Project AGENTS.md
 
-> Stamp this starter template into any repository root so OpenCode's engineering team knows your exact commands, boundaries, and verification gates on turn 1.
+> Stamp this starter template into any repository root so Meridian Dev (or any `AGENTS.md`-compatible coding agent) knows your exact commands, boundaries, and verification gates on turn 1.
 
 ## Stack & Layout
 - **Runtime / Language**: `<e.g. Node 22 / TypeScript 5 / Python 3.12>`
@@ -27,5 +27,5 @@
 - `<e.g. prisma/schema.prisma, terraform/prod/*, .github/workflows/release.yml>`
 
 ## Session Memory
-- Record durable project decisions in `.opencode-memory/DECISIONS.md` (with date and rationale).
+- Record durable project decisions in `.agent-memory/DECISIONS.md` (or `.opencode-memory/DECISIONS.md` on OpenCode) with date and rationale.
 - On resume, check `git status` and `git log -n 5` before trusting prior session notes.

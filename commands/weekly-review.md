@@ -19,7 +19,7 @@ Aggregate the setup's self-improvement data sources into one prioritized fix lis
 Always run:
 
 ```bash
-node ~/.config/opencode/scripts/checks/weekly-review.js [--json] [--since <iso-date>]
+node <meridian-root>/scripts/checks/weekly-review.js [--json] [--since <iso-date>]
 ```
 
 The script is the source of truth for parsing, taxonomy, and fix-list rules. Do not re-cluster or re-score by hand.

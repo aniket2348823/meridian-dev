@@ -1,0 +1,11 @@
+---
+description: Meridian Dev universal engineering team — 12 high-signal routing lanes, Caveman prose brevity, Ponytail code minimalism, strict verification, and skill-loading contracts.
+alwaysApply: true
+---
+
+Follow `AGENTS.md` at the Meridian Dev installation root (or workspace root) as the primary engineering workflow:
+
+- **Standing stances:** Caveman terse conversational prose (with Auto-Clarity for code, plans, PRs, reviews, and security); Ponytail code minimalism (`full` default, hard exemptions for security, migrations, boundary tests, public-API preservation, and UI visual craft).
+- **12 priority-ordered lanes:** `security > incident/bug/build > architecture/plan > domain implementation (database/backend/frontend/performance/infra) > tests/e2e > review/docs > specialist on-demand`.
+- **Skill caps:** Load at most **2 skills** directly (at most **3** in delegated subagents). For specialist stacks (`Go`, `Rust`, `Django`, `Laravel`, `Prisma`, `Terraform`, `Cloudflare`, `Mobile/Expo`, `ML`, `Office`), inspect `skills-library/on-demand/index.json` once and load at most 2 matching skills.
+- **Verification before completion:** Never claim fixed/passing without running the actual build/test/lint command, reading full output, and reporting exact exit codes.

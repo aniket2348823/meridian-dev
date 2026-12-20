@@ -1,0 +1,27 @@
+{
+  "name": "meridian-dev",
+  "displayName": "Meridian Dev — Universal AI Engineering Team",
+  "version": "2.0.0",
+  "description": "Lean, battle-tested multi-agent engineering team: 12 high-signal lanes, 11 specialist agents, 76 active vendor skills, 159 on-demand stack skills, 31 slash commands, plus Caveman & Ponytail standing stances.",
+  "author": {
+    "name": "aniket2348823",
+    "url": "https://github.com/aniket2348823/meridian-dev"
+  },
+  "homepage": "https://github.com/aniket2348823/meridian-dev",
+  "repository": "https://github.com/aniket2348823/meridian-dev",
+  "license": "MIT",
+  "keywords": [
+    "engineering-team",
+    "agent-skills",
+    "agents-md",
+    "multi-agent",
+    "code-review",
+    "tdd",
+    "security",
+    "ponytail",
+    "caveman"
+  ],
+  "skills": "./skills",
+  "agents": "./agents",
+  "commands": "./commands"
+}

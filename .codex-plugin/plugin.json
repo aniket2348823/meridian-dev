@@ -1,0 +1,15 @@
+{
+  "name": "meridian-dev",
+  "displayName": "Meridian Dev — Universal AI Engineering Team",
+  "version": "2.0.0",
+  "description": "12-lane multi-agent engineering team with AGENTS.md, 11 specialist agents, 76 active vendor skills, and 159 on-demand stack skills.",
+  "author": {
+    "name": "aniket2348823",
+    "url": "https://github.com/aniket2348823/meridian-dev"
+  },
+  "repository": "https://github.com/aniket2348823/meridian-dev",
+  "license": "MIT",
+  "skills": "./skills",
+  "agents": "./agents",
+  "instructions": "./AGENTS.md"
+}

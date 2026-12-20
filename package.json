@@ -1,8 +1,30 @@
 {
-  "name": "opencode-engineering-team",
+  "name": "meridian-dev",
   "version": "2.0.0",
-  "private": true,
+  "description": "Universal multi-agent AI engineering team (AGENTS.md, 11 agents, 12 lanes, official vendor skills & verification harness) for Claude Code, Cursor, Codex CLI, OpenCode, Copilot, Windsurf, Cline, Roo Code, and Gemini CLI.",
+  "license": "MIT",
+  "bin": {
+    "meridian-dev": "./bin/install.js"
+  },
+  "keywords": [
+    "ai-agents",
+    "agent-skills",
+    "agents-md",
+    "claude-code",
+    "cursor",
+    "codex",
+    "opencode",
+    "github-copilot",
+    "windsurf",
+    "cline",
+    "gemini-cli"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/aniket2348823/meridian-dev.git"
+  },
   "scripts": {
+    "install:target": "node bin/install.js",
     "check": "node scripts/checks/auto-improve.js --apply",
     "test": "node scripts/checks/regression-check.js",
     "gate": "node scripts/checks/harness-gate.js check --fast",

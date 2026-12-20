@@ -1,4 +1,4 @@
-name: OpenCode Team Verification CI
+name: Meridian Dev Verification CI
 
 on:
   push:
@@ -28,11 +28,32 @@ jobs:
       - name: Bootstrap sanitized opencode.json for CI
         run: cp opencode.example.json opencode.json
 
-      - name: Syntax check all plugins and scripts
+      - name: Syntax check all plugins, installers, and scripts
         run: |
-          for f in plugins/ecc-hooks/index.js plugins/caveman/plugin.js plugins/caveman/caveman-config.cjs scripts/lib/*.js scripts/checks/*.js scripts/evals/*.js; do
+          for f in bin/install.js plugins/ecc-hooks/index.js plugins/caveman/plugin.js plugins/caveman/caveman-config.cjs scripts/lib/*.js scripts/checks/*.js scripts/evals/*.js; do
             [ -f "$f" ] && node --check "$f"
           done
+
+      - name: Validate universal plugin manifests & installer dry-run
+        run: |
+          node -e '
+            const fs = require("fs");
+            for (const f of [
+              "package.json",
+              ".claude-plugin/plugin.json",
+              ".claude-plugin/marketplace.json",
+              ".cursor-plugin/plugin.json",
+              ".codex-plugin/plugin.json",
+              "gemini-extension.json"
+            ]) {
+              JSON.parse(fs.readFileSync(f, "utf8"));
+              console.log("OK JSON:", f);
+            }
+          '
+          for t in claude cursor codex copilot windsurf cline roo gemini antigravity opencode generic; do
+            node bin/install.js --target "$t" --dest /tmp/meridian-ci-dry --dry-run > /dev/null
+          done
+          echo "All 11 universal install targets dry-run OK"
 
       - name: Structural, manifest & lane regression check
         run: npm test

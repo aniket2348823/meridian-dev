@@ -1,0 +1,17 @@
+{
+  "name": "meridian-dev",
+  "version": "2.0.0",
+  "description": "Meridian Dev universal AI engineering team plugin marketplace.",
+  "owner": {
+    "name": "aniket2348823",
+    "url": "https://github.com/aniket2348823/meridian-dev"
+  },
+  "plugins": [
+    {
+      "name": "meridian-dev",
+      "source": "./",
+      "version": "2.0.0",
+      "description": "12-lane multi-agent engineering team with 11 specialist agents, 76 active vendor skills, 159 on-demand stack skills, and 31 slash commands."
+    }
+  ]
+}

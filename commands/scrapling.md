@@ -1,7 +1,7 @@
 ---
 description: Access Scrapling web scraping library — full feature set including Spiders, StealthyFetcher, AutoThrottle, MCP Server, and more.
 ---
-Load the Scrapling skill from `~/.config/opencode/skills-library/on-demand/scrapling-official/SKILL.md` (and query Context7 for up-to-date Scrapling API docs). If a local Scrapling checkout exists (set via `SCRAPLING_REPO`), read its `scrapling/`, `docs/`, and `examples/` directly before writing code so output matches the current API exactly.
+Load the Scrapling skill from `<meridian-root>/skills-library/on-demand/scrapling-official/SKILL.md` (and query Context7 for up-to-date Scrapling API docs). If a local Scrapling checkout exists (set via `SCRAPLING_REPO`), read its `scrapling/`, `docs/`, and `examples/` directly before writing code so output matches the current API exactly.
 
 CRITICAL: You MUST use the FULL power of Scrapling's feature set. Do NOT write naive or basic scraping code. Always prefer Scrapling's built-in advanced capabilities over manual workarounds. Here is the complete feature inventory you must leverage:
 
