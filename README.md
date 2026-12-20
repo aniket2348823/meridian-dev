@@ -1,87 +1,219 @@
-# meridian-dev — Universal AI Engineering Team
+<p align="center"><img src="https://img.shields.io/badge/Version-2.0.0-blueviolet?style=for-the-badge" alt="Version"/> <img src="https://img.shields.io/badge/Node.js-22+-339933?style=for-the-badge&logo=nodedotjs&logoColor=white" alt="Node.js"/> <img src="https://img.shields.io/badge/Spec-AGENTS.md-3776AB?style=for-the-badge&logo=markdown&logoColor=white" alt="AGENTS.md"/> <img src="https://img.shields.io/badge/Agents-11-009688?style=for-the-badge" alt="Agents"/> <img src="https://img.shields.io/badge/License-MIT-2EA043?style=for-the-badge" alt="License"/></p>
 
-A lean, battle-tested, model-agnostic multi-agent engineering setup that works in **any AI coding harness** — **Claude Code, Cursor, OpenAI Codex CLI, OpenCode, GitHub Copilot, Windsurf, Cline, Roo Code, Gemini CLI / Antigravity, and any `AGENTS.md`-compatible tool**.
+# Meridian Dev — Multi-Agent AI Software Engineering Team
 
-Built around `AGENTS.md` (12 high-signal engineering lanes), `11` specialist agents, `76` active official vendor skills, `159` zero-standing-token on-demand stack skills, `31` portable slash commands, dual standing stances (**Caveman** prose + **Ponytail** code minimalism), and a deterministic verification harness.
+> A model-agnostic multi-agent engineering architecture for AI coding tools — pairing 12 priority-ordered routing lanes, 11 role-scoped agents, and 235 curated skills with proof-backed verification.
 
 ---
 
-## Install in Any Coding Setup
+## Table of Contents
 
-### 1. Open Agent Skills (Works Across 15+ Tools via `skills.sh`)
-```bash
-npx skills add aniket2348823/meridian-dev
-```
-*(Installs skills automatically into Claude Code, Cursor, Codex, OpenCode, Copilot, Windsurf, Cline, Roo, Gemini CLI, Antigravity, Amp, Zed, and more.)*
+- [Overview](#overview)
+- [Key Capabilities](#key-capabilities)
+- [System Architecture](#system-architecture)
+- [Routing Lanes & Agents](#routing-lanes--agents)
+- [Standing Stances](#standing-stances)
+- [Getting Started](#getting-started)
+- [Verification & Benchmarks](#verification--benchmarks)
+- [Project Structure](#project-structure)
+- [Documentation](#documentation)
+- [License](#license)
 
-### 2. Native Harness Plugin / Extension Installs
-| Coding Setup | Native 1-Command Install |
+---
+
+## Overview
+
+Meridian Dev turns **Claude Code, Cursor, OpenAI Codex CLI, OpenCode, GitHub Copilot, Windsurf, Cline, Roo Code, Gemini CLI, Antigravity, or any `AGENTS.md`-compatible tool** into a disciplined software engineering team.
+
+Rather than letting a single unconstrained agent load conflicting prompts, over-engineer boilerplate, or declare tasks complete without running tests, Meridian Dev enforces a deterministic contract from [`AGENTS.md`](AGENTS.md):
+
+- **Deterministic Routing** — 12 strict priority lanes (`security > bug/build > architecture > domain > tests > review > on-demand`) with a solo fast-path (`<3` low-risk files) and disjoint multi-agent fan-out (`>=3` files or `>=2` domains)
+- **Two-Tier Skill Loading** — `76` active core vendor skills (`~3,273` standing tokens, hard `max 2` cap per turn / `max 3` per subagent) plus `159` specialist stack skills indexed in `skills-library/on-demand/index.json` at **`0` standing tokens**
+- **Model-Agnostic Agents** — `11` role-scoped agents with least-privilege tool rules, zero hardcoded `model:` lock-in, explicit skill-load receipts, and numeric output caps
+- **Proof-Backed Completion** — mandatory command execution, Boundary & Edge Matrix coverage, exported-API signature preservation, and `fp-check` false-positive filtering on security and PR reviews
+
+---
+
+## Key Capabilities
+
+| Layer | Design |
 |---|---|
-| **Claude Code** | `/plugin marketplace add aniket2348823/meridian-dev`<br>`/plugin install meridian-dev@meridian-dev` |
-| **Cursor** | Native `.cursor-plugin/plugin.json` + `.cursor/rules/meridian-dev.mdc`, or:<br>`npx github:aniket2348823/meridian-dev --target cursor` |
-| **OpenAI Codex CLI** | Native `.codex-plugin/plugin.json` + `AGENTS.md`, or:<br>`npx github:aniket2348823/meridian-dev --target codex` |
-| **Gemini CLI** | `gemini extensions install https://github.com/aniket2348823/meridian-dev` |
-| **GitHub Copilot** | `npx github:aniket2348823/meridian-dev --target copilot` |
-| **Windsurf** | `npx github:aniket2348823/meridian-dev --target windsurf` |
-| **Cline / Roo Code** | `npx github:aniket2348823/meridian-dev --target cline` *(or `--target roo`)* |
-| **Antigravity** | `npx github:aniket2348823/meridian-dev --target antigravity` |
-| **Any `AGENTS.md` Tool** *(Zed, Amp, Factory, Devin, Aider)* | `npx github:aniket2348823/meridian-dev --target generic` |
-| **OpenCode v2** *(native + optional runtime hooks)* | `git clone https://github.com/aniket2348823/meridian-dev.git ~/.config/opencode && cd ~/.config/opencode && bash scripts/install.sh` *(Windows: `.\scripts\install.ps1`)* |
-
-> **Safe, zero-clobber installs:** `bin/install.js` has **zero external dependencies**, supports `--dry-run`, `--scope global|project`, `--dest <dir>`, `--uninstall`, and merges into existing `CLAUDE.md` / `AGENTS.md` / `GEMINI.md` / `copilot-instructions.md` files inside fenced `<!-- meridian-dev-begin -->` blocks without overwriting your custom rules. Run `node bin/install.js --list` to see all 11 targets.
-
-To onboard a specific repository, copy [templates/project-AGENTS.md](templates/project-AGENTS.md) to `<repo>/AGENTS.md` and fill in your build/test/lint commands.
+| **Cross-Harness Packaging** | Native manifests for `skills.sh`, Claude Code, Cursor, Codex, Gemini CLI, and OpenCode v2, plus a zero-dependency CLI (`bin/install.js`) covering 11 setups with `--dry-run`, fenced merging, and `--uninstall` |
+| **Official Vendor Core** | 76 active core skills from Vercel, Next.js, Trail of Bits, Sentry, Matt Pocock, Andrej Karpathy, Compound Engineering, Anthony Fu, Better Auth, Stripe, Docker, Playwright, Cloudflare, OpenAI, Anthropic, Supabase, Redis, and Upstash |
+| **Zero-Token On-Demand** | 159 specialist skills (Go, Rust, Django, Laravel, Prisma, Terraform, Cloudflare Workers, shadcn/ui, Vite, pnpm, Neon, Clerk, Mobile/Expo, Load/Chaos, Privacy/PII, ML) loaded strictly on demand via single-grep `index.json` |
+| **Dual Standing Stances** | **Caveman** keeps conversational chat concise with Auto-Clarity for technical prose; **Ponytail** keeps implementation code minimal and YAGNI without compromising security, migrations, exports, tests, or UI craft |
+| **Slash Commands** | 31 portable commands in [`commands/`](commands/) (`/plan`, `/orchestrate`, `/tdd`, `/e2e`, `/build-fix`, `/code-review`, `/security-scan`, `/ponytail`, `/ponytail-review`, `/ponytail-debt`, `/verify`, `/learn`) |
+| **Optional OpenCode Hooks** | `plugins/ecc-hooks/` adds destructive-command confirmation, polyglot format/typecheck (`tsc`, `ruff`, `go vet`, `cargo check`), export-preservation guards, secret scanning, and telemetry; `plugins/caveman/` adds dynamic `/caveman` toggles |
 
 ---
 
-## Repository Structure
+## System Architecture
+
+```text
+┌──────────────────────────────────────────────────────────────┐
+│  AI Coding Harness (11 Supported Tools · Zero Model Lock-In) │
+└──────────────────────────────┬───────────────────────────────┘
+                               ▼
+┌──────────────────────────────────────────────────────────────┐
+│  Core Contract (AGENTS.md)                                   │
+│  Caveman (Prose) · Ponytail (Code) · Hard Cap (Max 2 Skills) │
+│  12 Priority-Ordered Routing Lanes                           │
+└──────────────┬───────────────────────────────┬───────────────┘
+               ▼                               ▼
+   ┌───────────────────────┐       ┌───────────────────────┐
+   │ Fast-Path (<3 files)  │       │ Multi-Domain Fan-Out  │
+   │ Direct execution      │       │ 11 Specialist Agents  │
+   └───────────┬───────────┘       └───────────┬───────────┘
+               └───────────────┬───────────────┘
+                               ▼
+       ┌───────────────────────┼───────────────────────┐
+       ▼                       ▼                       ▼
+ Active Core (76)        On-Demand (159)        Verification Suite
+ ~3,273 tokens           0 standing tokens      27 checks · high=0
+```
+
+---
+
+## Routing Lanes & Agents
+
+### 12 Priority Engineering Lanes
+
+| # | Lane | Process Skill | Agent(s) | Key Domain Skills |
+|---:|---|---|---|---|
+| 1 | **Security / Secrets / SAST** | `security-review` | `security-reviewer` | `trailofbits-differential-review`, `insecure-defaults`, `semgrep`, `fp-check`, `supply-chain-risk-auditor`, `gha-security-review` |
+| 2 | **Bug / Build / Incident / SLO** | `systematic-debugging` | `debugger` | `regression-hunt`, `observability-and-instrumentation` |
+| 3 | **Architecture / ADR / RFC / PRD** | `brainstorming` → `writing-plans` | `planner`, `architect` | `grill-with-docs`, `domain-modeling`, `codebase-design`, `contract-first`, `spec-to-code-compliance` |
+| 4 | **Database / Postgres / Redis** | `database-migrations` | `backend-engineer`, `database-reviewer` | `supabase-postgres-best-practices`, `redis-core` |
+| 5 | **Backend / API / Auth / Billing** | `backend-patterns`, `api-design` | `backend-engineer` | `better-auth-best-practices`, `stripe-best-practices`, `api-backward-compatibility`, `distributed-resilience`, `modern-python`, `fastapi-patterns` |
+| 6 | **Frontend / UI / React / Next.js** | `impeccable` / `emil-design-eng` | `frontend-engineer` | `vercel-react-best-practices`, `next-performance`, `next-bundle-optimizer`, `design-taste-frontend`, `polish`, `animate`, `frontend-a11y` *(+7)* |
+| 7 | **Performance / CWV / Profiler** | `performance-optimization` | `backend-engineer`, `frontend-engineer` | `web-perf`, `next-bundle-optimizer` |
+| 8 | **Infra / Docker / K8s / CI-CD** | `deployment-patterns` | `devops-engineer` | `docker-build-strategies`, `kubernetes-patterns`, `gh-fix-ci`, `git-workflow-and-versioning`, `iterate-pr` |
+| 9 | **Tests / TDD / Vitest / E2E** | `tdd` | `tdd-guide` | `vitest`, `playwright-cli`, `property-based-testing`, `python-testing`, `react-testing` |
+| 10 | **Review / PR / Simplify** | `requesting-code-review` | `code-reviewer` | `code-review`, `code-simplifier`, `find-bugs`, `fp-check`, `karpathy-guidelines`, `ponytail-review`, `verification-before-completion` |
+| 11 | **Exploration / Docs / Context7** | `search-first` | `code-explorer` | `find-docs`, `documentation-and-adrs`, `repo-agents-md` |
+| 12 | **Specialist Stacks / Compound** | `skills-library`, `auto-improve` | `backend-engineer`, `frontend-engineer` | `ce-compound`, `writing-for-agents`, `skill-creator`, `shared-context`, `caveman` |
+
+<details>
+<summary><strong>View all 11 specialist agents (<code>agents/</code>)</strong></summary>
+
+| Agent | Responsibility |
+|---|---|
+| `planner` | Read-only PRDs, execution plans, milestone breakdown, clarifying questions |
+| `architect` | System boundaries, contracts, ADRs, deep modules, data modeling |
+| `backend-engineer` | APIs, Better Auth, Stripe idempotency, Postgres/Redis, Python & TypeScript |
+| `frontend-engineer` | React/Next.js, Server/Client boundaries, CWV, visual craft, WCAG AA |
+| `devops-engineer` | Multi-stage Docker, K8s, least-privilege CI/CD, safe rollbacks |
+| `debugger` | Reproducer-first root-cause triage, git bisect, regression tests |
+| `tdd-guide` | Vitest, Playwright E2E, pytest, property-based & boundary testing |
+| `code-reviewer` | Bug detection, `fp-check` verification, export safety, bloat review |
+| `security-reviewer` | Differential security review, Semgrep, GHA hardening, zero-FP gate |
+| `database-reviewer` | Expand-contract migrations, lock safety, query plans, Redis integrity |
+| `code-explorer` | Read-only symbol tracing, call graphs, Context7 API lookups |
+
+</details>
+
+---
+
+## Standing Stances
+
+| Stance | Governs | Default | Runtime Controls | Non-Negotiable Exemptions |
+|---|---|---|---|---|
+| **Caveman** | Chat prose | `full` | `/caveman [lite\|full\|ultra\|wenyan]`, `"normal mode"` | Code, commits, PRs, plans, ADRs, security warnings, questions, proof-backed reviews (Auto-Clarity) |
+| **Ponytail** | Code & scope | `full` | `/ponytail [lite\|full\|ultra\|off]`, `"stop ponytail"` | Trust-boundary validation, authn/authz, concurrency/data-loss guards, `fp-check`, migrations, public exports, boundary tests, UI craft & a11y |
+
+Ponytail applies a 7-rung simplicity ladder after reading existing code and callers (`YAGNI → reuse → stdlib → native → existing dep → one-liner → minimum clean code`) and tracks real operational trade-offs with `// ponytail: <shortcut>; <ceiling & upgrade path>` via `/ponytail-debt`.
+
+---
+
+## Getting Started
+
+### Install by Tool
+
+```bash
+# Open Agent Skills (skills.sh)
+npx skills add aniket2348823/meridian-dev
+
+# Claude Code (native marketplace or direct CLI)
+/plugin marketplace add aniket2348823/meridian-dev && /plugin install meridian-dev@meridian-dev
+npx github:aniket2348823/meridian-dev --target claude --scope global
+
+# Cursor, Codex, Gemini CLI, Antigravity
+npx github:aniket2348823/meridian-dev --target cursor      --dest /path/to/repo
+npx github:aniket2348823/meridian-dev --target codex
+gemini extensions install https://github.com/aniket2348823/meridian-dev
+npx github:aniket2348823/meridian-dev --target antigravity
+
+# GitHub Copilot, Windsurf, Cline, Roo Code, or any AGENTS.md tool
+npx github:aniket2348823/meridian-dev --target copilot     --dest /path/to/repo   # or windsurf | cline | roo | generic
+
+# OpenCode v2 (includes optional plugins/ runtime hooks)
+git clone https://github.com/aniket2348823/meridian-dev.git ~/.config/opencode
+bash ~/.config/opencode/scripts/install.sh   # Windows: .\scripts\install.ps1
+```
+
+```bash
+# Preview actions safely, list all 11 targets, or uninstall cleanly
+node bin/install.js --list
+npx github:aniket2348823/meridian-dev --target cursor --dest /path/to/repo --dry-run
+npx github:aniket2348823/meridian-dev --target cursor --dest /path/to/repo --uninstall
+```
+
+> Copy [`templates/project-AGENTS.md`](templates/project-AGENTS.md) into any repository's `AGENTS.md` to configure project-specific build, lint, and test commands.
+
+---
+
+## Verification & Benchmarks
+
+| Suite | Command | Verified Result |
+|---|---|---|
+| **Regression & Contracts** | `npm test` | **`27 / 27 PASS`** (`23/23` offline) |
+| **Prompt-Injection & Security Scan** | `npm run scan` | **`high = 0`** across `277` active + on-demand files |
+| **Lane & Registry Audit** | `npm run audit` | **`16 ok, 0 gaps`** · `0` schema/lane violations |
+| **Deterministic Routing Bench** | `npm run bench` | **`12 / 12` hit@3** (`8/12` hit@1, `0` misses) |
+| **Golden Behavioral Evals** | `npm run eval` | **`6 / 6 PASS`** (offline & `--live`) |
+| **Live Multi-File Benchmarks** | `S1–S6`, `H1–H4` | **`10 / 10 PASS`** · `0/10` internal skill leaks |
+
+Additional maintenance targets: `npm run check` (self-audit + regression), `npm run gate` (fast Propose-Probe-Compose gate), and `npm run gate:full` (full gate with benchmark).
+
+---
+
+## Project Structure
 
 ```text
 meridian-dev/
-├── AGENTS.md                 # Universal 12-lane engineering contract + Caveman & Ponytail stances
-├── bin/install.js            # Zero-dependency universal CLI installer (11 targets + --dry-run)
-├── .claude-plugin/           # Native Claude Code plugin & marketplace manifests
-├── .cursor-plugin/           # Native Cursor plugin manifest (+ .cursor/rules/meridian-dev.mdc)
-├── .codex-plugin/            # Native OpenAI Codex plugin manifest
-├── gemini-extension.json     # Native Gemini CLI extension manifest
-├── agents/                   # 11 tool-agnostic specialist engineering agents
-├── commands/                 # 31 portable slash commands (incl. /ponytail, /ponytail-review, /ponytail-debt, /ponytail-audit)
-├── skills/                   # 76 active core vendor skills (auto-discovered by `npx skills add`)
-├── skills-library/
-│   └── on-demand/            # 159 indexed specialist stack skills (0 standing tokens)
-├── templates/
-│   └── project-AGENTS.md     # Starter template to onboard any repository
-├── docs/
-│   ├── ARCHITECTURE.md       # System architecture & verification reference
-│   └── HOLDOUT.md            # Encrypted holdout evaluation guide
-├── plugins/                  # Optional OpenCode v2 runtime plugins (ecc-hooks/, caveman/)
-├── opencode.example.json     # Optional OpenCode v2 starter config + MCP templates
-├── scripts/                  # Verification harness (regression-check, skill-scan, harness-gate, eval-team, routing-bench)
-└── .github/workflows/ci.yml  # Automated GitHub Actions verification CI
+├── AGENTS.md                        # Core 12-lane routing contract + Caveman & Ponytail stances
+├── bin/install.js                   # Zero-dependency CLI installer (11 targets)
+├── .claude-plugin/ · .cursor-plugin/ · .codex-plugin/ · gemini-extension.json
+├── agents/                          # 11 model-agnostic specialist engineering agents
+├── commands/                        # 31 portable slash commands
+├── skills/                          # 76 active core vendor skills (SKILL.md)
+├── skills-library/on-demand/        # 159 indexed specialist stack skills (0 standing tokens)
+├── templates/project-AGENTS.md      # Drop-in repository onboarding template
+├── plugins/                         # Optional OpenCode v2 hooks (ecc-hooks/, caveman/)
+├── scripts/                         # Shared registry, checks/, evals/, and bootstrap wrappers
+├── docs/                            # ARCHITECTURE.md & HOLDOUT.md
+└── opencode.example.json            # Optional OpenCode v2 provider & MCP starter config
 ```
 
 ---
 
-## Architecture Highlights
+## Documentation
 
-- **Dual Standing Stances (`AGENTS.md`)**: **Caveman** governs conversational prose (with Auto-Clarity for code/reviews/plans/security); **Ponytail** governs code minimalism (default `full`, toggle via `/ponytail [lite|full|ultra|off]`, hard exemptions for security, migrations, boundary tests, and UI visual craft; upstream `skills/ponytail*` untouched).
-- **12 High-Signal Engineering Lanes** (`AGENTS.md`): Priority-ordered top-to-bottom (`security > incident/bug/build > architecture/plan > domain implementation > tests/e2e > review/docs > on-demand`).
-- **11 Consolidated Engineering Agents** (`agents/`): `planner`, `architect`, `frontend-engineer`, `backend-engineer`, `devops-engineer`, `debugger`, `tdd-guide`, `code-reviewer`, `security-reviewer`, `database-reviewer`, `code-explorer` *(zero hardcoded `model:` fields — inherits your active LLM)*.
-- **Official Vendor Skills**: `mattpocock/skills` (`grill-with-docs`, `domain-modeling`, `codebase-design`, `tdd`, `writing-for-agents`), `multica-ai/andrej-karpathy-skills` (`karpathy-guidelines`), `EveryInc/compound-engineering-plugin` (`ce-compound`), `antfu/skills` (`vitest`, + `vite`/`pnpm` on-demand), `vercel/next.js`, `vercel-labs/agent-skills`, `trailofbits/skills`, `getsentry/skills`, `better-auth/skills`, `stripe/ai`, `docker/skills`, `microsoft/playwright-cli`, `cloudflare/skills`, `openai/skills`, `anthropics/skills`, `supabase`, `redis/agent-skills` (`redis-core`, + `redis-connections`/`redis-security` on-demand), `upstash/context7` (`find-docs`), `shadcn-ui/ui` (on-demand), `prisma/skills` (on-demand), `neondatabase/agent-skills` (on-demand), `clerk/skills` (on-demand), `obra/superpowers`, `impeccable`, `emil-design-eng`, `design-taste-frontend`, `hallmark`, `unslop`, `ponytail`, `modern-web-guidance`.
-- **On-Demand Specialist Library (`159` skills, `0` standing tokens)**: Go, Rust, Django, Laravel, Prisma, Terraform, Cloudflare Workers, shadcn, Vite, pnpm, Neon, Clerk, Mobile/Expo, Load/Chaos Testing, Privacy/PII Compliance, ML, Office docs — indexed in `skills-library/on-demand/index.json`.
-
-### Optional OpenCode v2 Runtime Extensions (`plugins/` & `opencode.example.json`)
-When installed natively in OpenCode (`--target opencode`), `plugins/ecc-hooks/` adds runtime guardrails: pre-execution destructive-command confirmation, multi-language format/check (`prettier`/`biome`/`tsc`, `ruff`, `gofmt`/`go vet`, `rustfmt`/`cargo check`), polyglot exported-symbol preservation guard, test-aware secret scanning, compaction carryover, and rotating telemetry.
+| Document | Purpose |
+|---|---|
+| [`AGENTS.md`](AGENTS.md) | 12-lane routing table, standing stances, dispatch & verification rules |
+| [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | System architecture, token budgets, hooks & verification harness |
+| [`docs/HOLDOUT.md`](docs/HOLDOUT.md) | Encrypted held-out routing benchmark guide (`holdout-init.js` / `holdout-check.js`) |
+| [`templates/project-AGENTS.md`](templates/project-AGENTS.md) | Repository onboarding starter template |
 
 ---
 
-## Verification & Maintenance Commands
+## License
 
-- `npm run check` — self-audit (`auto-improve.js --apply`) + 27-point `regression-check.js`
-- `npm test` — structural, frontmatter, lane-table, agent, command & routing-surface checks
-- `npm run scan` — content security scanner for all active `SKILL.md` files (`high=0`)
-- `npm run gate` — multi-suite acceptance gate (`harness-gate.js check --fast`)
-- `npm run eval` — 6-scenario golden benchmark (`--live` runs end-to-end prompts against your active LLM)
-- `npm run bench` — routing benchmark (`scripts/evals/routing-bench.js`)
+Licensed under the **MIT License**. Copyright © 2026 Meridian Dev.
 
-See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for full details.
+---
+
+<p align="center">
+  <sub>Built with ❤️ by <a href="https://github.com/aniket2348823">aniket2348823</a></sub>
+</p>
