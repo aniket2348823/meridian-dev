@@ -12,7 +12,7 @@ A lean, battle-tested, model-agnostic multi-agent engineering setup for OpenCode
 ├── package.json              # Plugin deps (@opencode-ai/plugin, yaml) + npm scripts
 ├── installed-skills.json     # Synced live registry manifest (105 live skills, ~4,571 tokens)
 ├── agents/                   # 11 elite engineering agents
-├── commands/                 # 27 working slash commands
+├── commands/                 # 31 working slash commands (incl. /ponytail, /ponytail-review, /ponytail-debt, /ponytail-audit)
 ├── plugins/                  # Local plugins (caveman/, ecc-hooks/)
 ├── skills/                   # 76 active core vendor skills + playbooks
 ├── skills-library/
@@ -32,6 +32,7 @@ A lean, battle-tested, model-agnostic multi-agent engineering setup for OpenCode
 
 ## Architecture Highlights
 
+- **Dual Standing Stances (`AGENTS.md`)**: **Caveman** governs conversational prose (with Auto-Clarity for code/reviews/plans/security); **Ponytail** governs code minimalism (default `full`, toggle via `/ponytail [lite|full|ultra|off]`, hard exemptions for security, migrations, boundary tests, and UI visual craft; upstream `skills/ponytail*` untouched).
 - **12 High-Signal Engineering Lanes** (`AGENTS.md`): Priority-ordered top-to-bottom (`security > incident/bug/build > architecture/plan > domain implementation > tests/e2e > review/docs > on-demand`).
 - **11 Consolidated Engineering Agents** (`agents/`): `planner`, `architect`, `frontend-engineer`, `backend-engineer`, `devops-engineer`, `debugger`, `tdd-guide`, `code-reviewer`, `security-reviewer`, `database-reviewer`, `code-explorer` *(inherits your active OpenCode LLM; zero hardcoded provider lock-in)*.
 - **Official Vendor Skills**: `mattpocock/skills` (`grill-with-docs`, `domain-modeling`, `codebase-design`, `tdd`, `writing-for-agents`), `multica-ai/andrej-karpathy-skills` (`karpathy-guidelines`), `EveryInc/compound-engineering-plugin` (`ce-compound`), `antfu/skills` (`vitest`, + `vite`/`pnpm` on-demand), `vercel/next.js`, `vercel-labs/agent-skills`, `trailofbits/skills`, `getsentry/skills`, `better-auth/skills`, `stripe/ai`, `docker/skills`, `microsoft/playwright-cli`, `cloudflare/skills`, `openai/skills`, `anthropics/skills`, `supabase`, `redis/agent-skills` (`redis-core`, + `redis-connections`/`redis-security` on-demand), `upstash/context7` (`find-docs`), `shadcn-ui/ui` (on-demand), `prisma/skills` (on-demand), `neondatabase/agent-skills` (on-demand), `clerk/skills` (on-demand), `obra/superpowers`, `impeccable`, `emil-design-eng`, `design-taste-frontend`, `hallmark`, `unslop`, `ponytail`, `modern-web-guidance`.
@@ -59,7 +60,7 @@ To onboard a new codebase, copy `templates/project-AGENTS.md` to `<repo>/AGENTS.
 - `npm test` — structural, frontmatter, lane-table, agent, command & routing-surface checks
 - `npm run scan` — content security scanner for all active `SKILL.md` files (`high=0`)
 - `npm run gate` — multi-suite acceptance gate (`harness-gate.js check --fast`)
-- `npm run eval` — 4-scenario golden benchmark (`--live` runs end-to-end prompts against your active LLM)
+- `npm run eval` — 6-scenario golden benchmark (`--live` runs end-to-end prompts against your active LLM)
 - `npm run bench` — routing benchmark (`scripts/evals/routing-bench.js`)
 
 See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for full details.

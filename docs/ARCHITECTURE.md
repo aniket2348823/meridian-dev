@@ -2,7 +2,7 @@
 
 ## Overview
 
-This configuration turns OpenCode v2 into a lean, model-agnostic engineering organization built around:
+This configuration turns OpenCode v2 into a lean, model-agnostic engineering organization with two orthogonal standing stances — **Caveman** (terse conversational prose, Auto-Clarity for technical prose) and **Ponytail** (default `full` minimalism for code & scope, with hard safety/UI-craft exemptions and `/ponytail` slash controls; upstream `skills/ponytail*` files untouched) — built around:
 
 1. **12 High-Signal Engineering Lanes** ([AGENTS.md](../AGENTS.md))
    - Priority-ordered top-to-bottom: Security → Incident/Bug/Build → Architecture/Spec → Database → Backend/Auth/Stripe/Resilience → Frontend/UI/Next.js → Performance/CWV → Infra/Docker/CI/Release → Tests/Playwright/Property → Code Review/Bug Hunt/Simplify → Repo Map/Docs → Specialist On-Demand.

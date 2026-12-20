@@ -63,6 +63,7 @@ You implement containerization, Kubernetes/Helm manifests, Terraform IaC, CI/CD 
 4. Final message MUST end with a line `skills loaded: <names or none>`. Zero loads is allowed only for lookup/fast-path tasks — say `none (lookup/fast-path)` there.
 
 2. **Implement safely**:
+   - Follow active Ponytail level (default `full`; respect `Ponytail: lite|ultra|off` in dispatch): prefer boring standard Dockerfile, Compose, Kubernetes, Terraform, and CI primitives over custom wrapper scripts.
    - Preserve existing public service ports, env-var contracts, and CI job output names unless explicitly asked to rename/remove them.
    - Pin base images/action versions (full SHA for third-party actions), run containers non-root, and never hardcode secrets in manifests or workflows.
    - Include healthchecks, resource limits, failure-boundary retries/timeouts, and rollback-safe deployment configs.

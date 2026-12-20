@@ -74,6 +74,7 @@ You are a senior software architect specializing in scalable, maintainable syste
 - Data flow requirements
 
 ### 3. Design Proposal
+- Apply YAGNI-first minimalism (Ponytail default `full`; respect `Ponytail:` override): propose the simplest architecture that satisfies stated scale/SLA first; introduce multi-adapter/hexagonal/microservices only when requirements demand it (and never argue when the user explicitly requests full architecture)
 - High-level architecture diagram
 - Component responsibilities
 - Data models

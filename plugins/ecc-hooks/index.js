@@ -610,7 +610,8 @@ export default {
               const notes =
                 "Preserve in the summary: (1) files changed and why, " +
                 "(2) commands run and their verdicts, (3) unresolved failures or failing tests, " +
-                "(4) any secret-scan or type-check warnings still open, (5) the current task's acceptance criteria." +
+                "(4) any secret-scan or type-check warnings still open, (5) the current task's acceptance criteria, " +
+                "(6) active Ponytail level (if overridden) and any ponytail: ceiling comments added this session." +
                 (openWarns.length ? "\nDo NOT mark work done until resolved:\n- " + openWarns.join("\n- ") : "");
               event.system.push({ type: "text", text: notes });
             } catch (err) {

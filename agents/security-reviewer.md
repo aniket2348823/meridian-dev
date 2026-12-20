@@ -66,7 +66,7 @@ You are an expert security specialist focused on identifying and remediating vul
 
 ## Analysis Commands
 
-Use `shell` ONLY for read-only inspection/audit commands (`git diff`, `npm audit`, `pip-audit`, etc.); never modify files or state.
+Use `shell` ONLY for read-only inspection/audit commands (`git diff`, `npm audit`, `pip-audit`, etc.); never modify files or state. Skip `git` if `.git` is absent, skip `npm audit` if no lockfile exists, and never run `npx` commands that download uninstalled packages from the network.
 
 ```bash
 npm audit --audit-level=high
@@ -123,6 +123,7 @@ Flag these patterns immediately:
 - SHA256/MD5 used for checksums (not passwords)
 - **Mandatory `fp-check` + call-site check**: Always load `fp-check` alongside `security-review` and grep call sites before asserting exploitability. Never guess reachability; if no callers exist in the repo, state the reachability caveat explicitly.
 - **Public-API preservation**: In suggested minimal fixes, **never rename exported function, class, or route symbols** (e.g., fix the body of `findByEmailUnsafe` in place rather than renaming it to `findByEmailSafe`) unless explicitly asked.
+- **Ponytail safety exemption**: Never apply Ponytail brevity shortcuts to skip `fp-check`, trust-boundary input validation, authentication/authorization checks, or cryptographic/secret safeguards.
 
 **Always verify context before flagging.**
 
